@@ -193,4 +193,47 @@
       });
     });
   });
+
+  /* ---------- Formulario de servicios de marketing ---------- */
+  document.querySelectorAll('form.js-svc').forEach(function (form) {
+    var card = form.closest('.fcard');
+    var err = form.querySelector('.err');
+    var btn = form.querySelector('button[type="submit"]');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (btn.disabled) return;
+      var bad = Array.prototype.filter.call(form.querySelectorAll('[required]'), function (f) { return !f.checkValidity(); });
+      if (bad.length) {
+        err.textContent = 'Revisa tu nombre, WhatsApp y correo para poder contactarte.';
+        err.hidden = false; bad[0].focus(); return;
+      }
+      err.hidden = true;
+      var data = {}, servicios = [];
+      new FormData(form).forEach(function (v, k) { if (k === 'servicio') servicios.push(v); else data[k] = v; });
+      data.servicios = servicios.length ? servicios.join(', ') : 'Sin especificar';
+      data.pagina = location.pathname;
+      var label = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Enviando…';
+      fetch(form.getAttribute('action').replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      }).then(function (r) {
+        if (!r.ok) throw new Error('send');
+        var done = card.querySelector('.done');
+        var first = (data.nombre || '').trim().split(' ')[0];
+        done.querySelector('.done-h').textContent = '¡Listo' + (first ? ', ' + first : '') + '!';
+        done.querySelector('.done-wa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola, soy ' + (data.nombre || '') + '. Acabo de escribirles por los servicios de marketing');
+        form.hidden = true;
+        var head = card.querySelector('.fcard-h'); if (head) head.hidden = true;
+        done.hidden = false;
+        card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        track('generate_lead', 'Lead', { form: 'servicios', servicios: data.servicios, pagina: location.pathname });
+      }).catch(function () {
+        err.textContent = 'No pudimos enviar el formulario. Escríbenos por WhatsApp al +56 9 5117 9298 o a osvaldo.hernandez.o@gmail.com.';
+        err.hidden = false;
+        btn.disabled = false; btn.textContent = label;
+      });
+    });
+  });
 })();
