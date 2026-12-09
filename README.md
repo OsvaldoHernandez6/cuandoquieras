@@ -41,5 +41,5 @@ En `main.js` cambia `open: false` a `open: true` en ese curso, y actualiza su la
 - Tema claro por defecto; el botón de sol/luna activa el modo oscuro y lo recuerda en `localStorage` (`cq-theme`).
 - Formularios (`form.js-pro`) por FormSubmit a osvaldo.hernandez.o@gmail.com. Home: asunto "Contacto web"; Academia: "Inscripción" o "Lista de espera" + curso. `?curso=` preselecciona el curso en /academia.
 - Eventos: `whatsapp_click`, `instagram_click`, `click_curso`, `click_herramienta`, `cambio_tema`, `generate_lead` (`form: contacto | academia`). Meta Pixel: Contact y Lead.
-- Botón "en vivo" de herramientas (`TOOLS` en `pro.js`): Monitor → ejemplo-ecosistema.vercel.app, Radar → radarejemplo.vercel.app, SocialBrief → traki-gules.vercel.app.
+- Herramientas: "Quiero ver Monitor" → ejemplo-ecosistema.vercel.app, "Quiero ver Radar" → radarejemplo.vercel.app, "Quiero ver SocialBrief" → WhatsApp.
 - Las cifras de Monitor, Radar y presupuesto son de ejemplo (rotulado en la página).

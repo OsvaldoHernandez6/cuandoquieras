@@ -201,7 +201,7 @@
       ai: 'Tus ventas desde Instagram subieron esta semana. Sugerencia: reforzar el conjunto de remarketing.' },
     radar: { url: 'radar · tu-categoría', live: 'https://radarejemplo.vercel.app/', label: 'Ver Radar en tiempo real', cls: 'btn-l',
       ai: 'Nadie en tu categoría usa video corto educativo. Ahí hay una oportunidad para tu marca.' },
-    socialbrief: { url: 'socialbrief · tu-marca', live: 'https://traki-gules.vercel.app/', label: 'Ver SocialBrief en tiempo real', cls: 'btn-s',
+    socialbrief: { url: 'socialbrief · tu-marca', live: 'https://wa.me/56951179298?text=' + encodeURIComponent('Hola Osvaldo, quiero ver una demo de SocialBrief'), label: 'Ver SocialBrief en tiempo real', cls: 'btn-s',
       ai: 'Tus reels educativos duplican el alcance del resto. Para el próximo mes, prioriza ese formato.' }
   };
   function show(name) {
