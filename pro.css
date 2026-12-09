@@ -282,3 +282,55 @@ a.card:hover,.card.hov:hover{border-color:var(--g);transform:translateY(-2px)}
   .hide-m{display:none}
   .brand small{display:none}
 }
+
+/* ===== Arte cuando quieras: bordes de tinta, sombras desplazadas, destacados y cintas ===== */
+:root{--edge:#0B0B0C;--sh:#0B0B0C}
+[data-theme="dark"]{--edge:#F3F3EF;--sh:#00E07A}
+.logo i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--g);color:transparent;overflow:hidden;vertical-align:baseline;margin-left:2px;font-size:0}
+.hl{background:var(--hc,var(--g));color:var(--ink);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hl-s{--hc:var(--s)}.hl-l{--hc:var(--l)}.hl-c{--hc:var(--c)}
+.it{font-style:italic;font-weight:500}
+/* botones con borde y sombra dura */
+.btn-g,.btn-l,.btn-s{border:2px solid var(--ink);box-shadow:4px 4px 0 var(--sh)}
+[data-theme="dark"] .btn-g,[data-theme="dark"] .btn-l,[data-theme="dark"] .btn-s{box-shadow:4px 4px 0 #F3F3EF}
+.btn-g:hover,.btn-l:hover,.btn-s:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--sh)}
+[data-theme="dark"] .btn-g:hover,[data-theme="dark"] .btn-l:hover,[data-theme="dark"] .btn-s:hover{box-shadow:6px 6px 0 #F3F3EF}
+.btn-glow{box-shadow:5px 5px 0 var(--sh)}
+.btn-o{border:2px solid var(--edge)}
+.nav .btn-g{box-shadow:3px 3px 0 var(--sh)}
+/* consola del hero como la videollamada original */
+.console{border:2px solid var(--edge);box-shadow:12px 12px 0 var(--g);border-radius:16px;position:relative;overflow:visible}
+.console>.prof{border-radius:14px 14px 0 0}
+.sticker{position:absolute;right:-16px;top:-18px;z-index:2;background:var(--s);color:var(--ink);border:2px solid var(--ink);padding:7px 12px;font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:-.02em;transform:rotate(6deg);animation:bob 6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:rotate(6deg) translateY(0)}50%{transform:rotate(4deg) translateY(-4px)}}
+/* cinta de marca */
+.band{background:var(--g);color:var(--ink);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);overflow:hidden}
+.band.ink{background:var(--ink);color:#F3F3EF;border-color:var(--ink)}
+.band-track{display:flex;width:max-content;gap:30px;padding:14px 0;font-family:var(--display);font-weight:600;font-size:26px;letter-spacing:-.03em;white-space:nowrap;animation:marquee 60s linear infinite}
+.band.ink .band-track{animation-direction:reverse}
+.band.ink .band-track b{color:var(--g)}
+.band-track b{font-weight:600}
+@keyframes marquee{to{transform:translateX(-50%)}}
+/* tarjetas de servicio: sombra de color al pasar */
+.svc .card{border:1.5px solid var(--line2)}
+.svc .card:hover{border-color:var(--edge);transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--k)}
+.ico{border:1.5px solid var(--edge)}
+/* enseñanza como las tarjetas de curso originales */
+.edu-main{border:2px solid var(--ink);box-shadow:10px 10px 0 var(--g)}
+.edu-main:hover{transform:translate(-3px,-3px);box-shadow:13px 13px 0 var(--g);border-color:var(--ink)}
+.edu-side .course{background:var(--k);color:var(--ink);border:2px solid var(--ink);border-top:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+[data-theme="dark"] .edu-side .course{box-shadow:6px 6px 0 #F3F3EF}
+.edu-side .course:hover{transform:translate(-3px,-3px) rotate(-.4deg);border-color:var(--ink)}
+.edu-side .course p,.edu-side .course .go,.edu-side .course .muted2{color:var(--ink)}
+.edu-side .course .pill{background:var(--ink);color:#F3F3EF;border:0}
+/* confianza: foto con sombra verde */
+.me-card{border:2px solid var(--edge);box-shadow:6px 6px 0 var(--g)}
+/* herramientas: ventana con borde de tinta */
+.win{border:2px solid var(--edge);box-shadow:10px 10px 0 var(--l)}
+.alloc{border:2px solid var(--edge);box-shadow:8px 8px 0 var(--s)}
+/* formularios como la tarjeta de inscripción original */
+.form{border:2px solid var(--edge);box-shadow:10px 10px 0 var(--sh)}
+.form .btn-g{box-shadow:4px 4px 0 var(--ink)}
+[data-theme="dark"] .form .btn-g{box-shadow:4px 4px 0 #F3F3EF}
+@media (max-width:640px){.console{box-shadow:7px 7px 0 var(--g)}.sticker{right:-6px}.band-track{font-size:20px}.win,.form{box-shadow:6px 6px 0 var(--sh)}}
+[data-theme="dark"] .band.ink{background:#111113;border-color:#2A2A2D}
