@@ -197,10 +197,12 @@
   /* ---------- Pestañas Monitor / Radar ---------- */
   var tabs = document.querySelectorAll('.tabs [role="tab"]');
   var TOOLS = {
-    monitor: { url: 'monitor · tu-marca', live: 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola Osvaldo, quiero ver Monitor en tiempo real'), label: 'Pedir demo de Monitor en vivo', cls: 'btn-g',
+    monitor: { url: 'monitor · tu-marca', live: 'https://ejemplo-ecosistema.vercel.app/', label: 'Ver Monitor en tiempo real', cls: 'btn-g',
       ai: 'Tus ventas desde Instagram subieron esta semana. Sugerencia: reforzar el conjunto de remarketing.' },
-    radar: { url: 'radar · tu-categoría', live: 'https://radar.adsnotdead.digital', label: 'Ver Radar en tiempo real', cls: 'btn-l',
-      ai: 'Nadie en tu categoría usa video corto educativo. Ahí hay una oportunidad para tu marca.' }
+    radar: { url: 'radar · tu-categoría', live: 'https://radarejemplo.vercel.app/', label: 'Ver Radar en tiempo real', cls: 'btn-l',
+      ai: 'Nadie en tu categoría usa video corto educativo. Ahí hay una oportunidad para tu marca.' },
+    socialbrief: { url: 'socialbrief · tu-marca', live: 'https://traki-gules.vercel.app/', label: 'Ver SocialBrief en tiempo real', cls: 'btn-s',
+      ai: 'Tus reels educativos duplican el alcance del resto. Para el próximo mes, prioriza ese formato.' }
   };
   function show(name) {
     var tool = TOOLS[name];
@@ -211,7 +213,7 @@
     var go = document.getElementById('tool-live');
     if (go) {
       go.href = tool.live; go.setAttribute('data-tool', name);
-      go.classList.remove('btn-g', 'btn-l'); go.classList.add(tool.cls);
+      go.classList.remove('btn-g', 'btn-l', 'btn-s'); go.classList.add(tool.cls);
       go.querySelector('span:last-child').textContent = tool.label + ' ↗';
     }
   }
@@ -227,7 +229,7 @@
 
   /* ---------- Formularios (FormSubmit) ---------- */
   var COURSES = {
-    'ads': { title: 'Ads (Meta Ads)', open: true },
+    'ads': { title: 'Curso de Meta Ads', open: true },
     'estrategia-de-contenidos': { title: 'Estrategia de contenido', open: false },
     'ga4-tag-manager': { title: 'GA4 + Tag Manager', open: false }
   };
