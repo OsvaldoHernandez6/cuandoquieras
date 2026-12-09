@@ -61,7 +61,8 @@ fbq('track', 'PageView');
 
 <main>
 <!-- HERO -->
-<section class="hero gridbg">
+<section class="hero hero-fx">
+<canvas class="fx-net" aria-hidden="true"></canvas>
 <div class="wrap">
 <div class="hero-l">
 <h1 class="h1" style="margin-top:0">Hago que tu inversión en marketing <span class="t-green">rinda.</span></h1>
@@ -90,13 +91,6 @@ fbq('track', 'PageView');
 <div class="note">Vista de ejemplo · datos ilustrativos</div>
 </div>
 </div>
-</div>
-</section>
-
-<!-- LOGOS -->
-<section class="logos" aria-label="Marcas que confían en mi trabajo">
-<div class="wrap">
-<div class="logos-l"><span>Victoria Raveau</span><span>Cosycat</span><span>ozCoffee</span><span>Umatu</span><span>Refugios Suri</span><span>BSummer</span></div>
 </div>
 </section>
 
@@ -147,6 +141,8 @@ fbq('track', 'PageView');
 </div>
 <div class="card alloc">
 <div class="row-sb" style="flex-wrap:wrap"><b style="font-size:15px">Distribución del presupuesto</b><span class="pill pill-og">● IA AJUSTANDO</span></div>
+<div class="traffic-head mono"><span>TRÁFICO ENTRANTE</span><span><span data-live="visits">1.284</span> visitas/h</span></div>
+<canvas class="fx-traffic" aria-hidden="true"></canvas>
 <div class="alloc-bar" aria-hidden="true"><i data-alloc="0" style="background:#00E07A;width:45%"></i><i data-alloc="1" style="background:#9B8CFF;width:28%"></i><i data-alloc="2" style="background:#FFC83D;width:17%"></i><i data-alloc="3" style="background:#FF6B4A;width:10%"></i></div>
 <div style="margin-top:18px">
 <div class="alloc-row"><span><i class="sw" style="background:#00E07A"></i>Meta Ads</span><span class="mono" data-alloc="0">45%</span></div>
@@ -189,7 +185,7 @@ fbq('track', 'PageView');
 <div class="kpi"><small>INVERSIÓN</small><b data-live="spend">$1.240K</b></div>
 <div class="kpi hl"><small>ROAS</small><b data-live="roas">4,4x</b></div>
 </div>
-<div class="bars" aria-hidden="true"></div>
+<div class="chart"><div class="chart-l mono"><span><i style="background:#00E07A"></i>Tráfico</span><span><i style="background:#9B8CFF"></i>Conversiones</span><span class="t-green" style="margin-left:auto">● EN VIVO</span></div><canvas class="fx-live" aria-hidden="true"></canvas></div>
 </div>
 </div>
 <div class="panel" data-panel="radar" role="tabpanel" id="p-radar" aria-labelledby="t-radar" hidden>

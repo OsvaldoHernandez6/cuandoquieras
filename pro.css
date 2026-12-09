@@ -105,6 +105,19 @@ a.card:hover,.card.hov:hover{border-color:var(--g);transform:translateY(-2px)}
 .ai .pill{flex:none}
 .note{margin-top:10px;font-family:var(--mono);font-size:10px;color:var(--muted2)}
 
+/* Efectos animados */
+.hero-fx{position:relative;overflow:hidden}
+.hero-fx>.wrap{position:relative;z-index:1}
+.fx-net{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-fx::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 45% 55% at 25% 50%,color-mix(in srgb,var(--bg) 75%,transparent) 0%,transparent 100%)}
+.traffic-head{display:flex;justify-content:space-between;margin-top:18px;font-size:10px;color:var(--muted2)}
+.fx-traffic{display:block;width:100%;height:90px;margin-top:6px}
+.alloc-bar{margin-top:0!important}
+.chart{background:var(--inner);border:1px solid var(--line);border-radius:10px;padding:12px}
+.chart-l{display:flex;gap:16px;font-size:10px;color:var(--muted2);align-items:center}
+.chart-l i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.fx-live{display:block;width:100%;height:150px;margin-top:8px}
+
 /* Logos */
 .logos .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:18px 40px;padding-top:28px;padding-bottom:28px}
 .logos-l{flex:1 1 600px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 28px;font-family:var(--display);font-size:18px;font-weight:500;color:var(--muted2)}
