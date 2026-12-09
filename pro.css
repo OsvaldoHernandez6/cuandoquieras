@@ -381,3 +381,4 @@ a.card:hover,.card.hov:hover{border-color:var(--g);transform:translateY(-2px)}
 [data-theme="dark"] .lg img{filter:invert(1);opacity:.5}
 .lg:hover img{opacity:.85}
 .lg-t{opacity:.5;transition:opacity .2s}.lg:hover .lg-t{opacity:.85}
+.hlt{background:linear-gradient(transparent 14%,var(--hc,var(--g)) 14%)}
