@@ -1,11 +1,12 @@
-# cuando quieras — cursos de marketing digital en vivo
+# cuando quieras — Osvaldo Hernández: marketing digital con IA + academia
 
 Sitio estático (HTML + CSS + JS, sin build). Se despliega en Vercel con `cleanUrls`, así que cada curso tiene su link directo.
 
 ## Páginas
 | Archivo | URL |
 |---|---|
-| `index.html` | cuandoquieras.cl |
+| `index.html` | cuandoquieras.cl (home personal: servicios, herramientas IA, certificaciones, contacto) |
+| `academia.html` | cuandoquieras.cl/academia (cursos: Ads, Estrategia de contenido, GA4 + Tag Manager) |
 | `meta-ads.html` | cuandoquieras.cl/meta-ads |
 | `estrategia-de-contenidos.html` | cuandoquieras.cl/estrategia-de-contenidos |
 | `google-analytics.html` | cuandoquieras.cl/google-analytics |
@@ -33,3 +34,12 @@ En `main.js` cambia `open: false` a `open: true` en ese curso, y actualiza su la
 - Página `servicios-marketing.html` con estilos propios en `svc.css`.
 - Su formulario (`form.js-svc`) usa FormSubmit, llega a osvaldo.hernandez.o@gmail.com con asunto "Servicios de marketing — cuando quieras" e incluye los servicios marcados.
 - Evento: `generate_lead` con `form: servicios` y `servicios` (Meta Pixel: Lead).
+
+
+## Home y Academia (diseño 2026)
+- `index.html` y `academia.html` usan `pro.css` y `pro.js` (el resto de las páginas sigue con `styles.css` y `main.js`).
+- Tema claro por defecto; el botón de sol/luna activa el modo oscuro y lo recuerda en `localStorage` (`cq-theme`).
+- Formularios (`form.js-pro`) por FormSubmit a osvaldo.hernandez.o@gmail.com. Home: asunto "Contacto web"; Academia: "Inscripción" o "Lista de espera" + curso. `?curso=` preselecciona el curso en /academia.
+- Eventos: `whatsapp_click`, `instagram_click`, `click_curso`, `click_herramienta`, `cambio_tema`, `generate_lead` (`form: contacto | academia`). Meta Pixel: Contact y Lead.
+- Botón "en vivo" de herramientas: Radar abre radar.adsnotdead.digital; Monitor pide demo por WhatsApp (cambiar en `TOOLS` de `pro.js` cuando haya URL pública).
+- Las cifras de Monitor, Radar y presupuesto son de ejemplo (rotulado en la página).
