@@ -93,12 +93,12 @@ nav{display:flex;flex-wrap:wrap;align-items:center;gap:22px;font-size:15px}nav a
 <div class="w">
 <header>
   <a href="/" class="logo" style="text-decoration:none" aria-label="cuando quieras, inicio">cuando quieras<b>.</b></a>
-  <nav><a href="#preguntas">Modelo 6T</a><a href="#servicios">Servicios</a><a href="#herramientas">Herramientas</a><a href="/academia">Academia</a><a class="btn" href="#diagnostico">Diagnóstico gratis →</a></nav>
+  <nav><a href="#preguntas">Modelo 6T</a><a href="#servicios">Servicios</a><a href="#resultados">Resultados</a><a href="#herramientas">Herramientas</a><a href="/academia">Academia</a><a class="btn" href="#diagnostico">Diagnóstico gratis →</a></nav>
 </header>
 <section class="hero">
   <div>
-    <div class="me"><span class="av"><img src="/osvaldo.jpg" alt="" width="40" height="40" style="width:100%;height:100%;border-radius:50%;object-fit:cover"></span><span><b>Osvaldo Hernández</b> · Atención 100% personalizada</span></div>
-    <h1>Miro tu marca completa. Y te digo <span class="hl">qué la hace avanzar.</span></h1>
+    <div class="me"><span class="av"><img src="osvaldo.jpg" alt="" width="40" height="40" style="width:100%;height:100%;border-radius:50%;object-fit:cover"></span><span><b>Osvaldo Hernández</b> · Atención 100% personalizada</span></div>
+    <h1>Miro tu marca completa para que <span class="hl">tu tienda venda más.</span></h1>
     <p class="lead">Marca, pauta, redes, email y tienda son un solo sistema. Yo estudio tu marca, defino la estrategia y la ejecuto con mis propias manos. Sin intermediarios: hablas siempre conmigo.</p>
     <div class="ctas"><a class="btn" href="#diagnostico">Quiero el diagnóstico de mi marca →</a><a class="btn o" href="https://wa.me/56951179298?text=Hola%20Osvaldo%2C%20quiero%20agendar%2030%20minutos" target="_blank" rel="noopener" data-ubicacion="hero">Escríbeme por WhatsApp</a></div>
   </div>
@@ -140,6 +140,8 @@ nav{display:flex;flex-wrap:wrap;align-items:center;gap:22px;font-size:15px}nav a
 .t6t{font-size:clamp(48px,8vw,104px);line-height:.95;letter-spacing:-.045em}.t6t span{color:var(--g)}
 .t6s{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:end;justify-content:space-between}
 .t6s p{max-width:620px;font-size:clamp(17px,1.6vw,20px);color:#d6d6da}
+.t6p{max-width:640px;display:flex;flex-direction:column;gap:18px}
+.sig{display:flex;align-items:center;gap:12px}.sig img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--g)}.sig span{display:flex;flex-direction:column;line-height:1.3}.sig small{font-size:13px;color:#8c8c92}
 .chain{display:flex;align-items:center;gap:6px}.chain i{width:34px;height:10px;border-radius:5px;animation:ch 3s ease-in-out infinite}
 .chain i:nth-child(2){animation-delay:.15s}.chain i:nth-child(3){animation-delay:.3s}.chain i:nth-child(4){animation-delay:.45s}.chain i:nth-child(5){animation-delay:.6s}.chain i:nth-child(6){animation-delay:.75s}
 @keyframes ch{0%,100%{transform:scaleY(1)}20%{transform:scaleY(1.8)}}
@@ -179,9 +181,9 @@ nav{display:flex;flex-wrap:wrap;align-items:center;gap:22px;font-size:15px}nav a
   <div class="t6h rv">
    <span class="mono t6e">MI MODELO DE TRABAJO</span>
    <h2 class="t6t">Modelo <span>6</span> territorios.</h2>
-   <div class="t6s"><p>Cada punto de contacto de tu marca es un territorio. Si uno falla, la pauta paga la diferencia. Por eso trabajo los seis juntos: es la única forma de lograr performance de calidad y resultados reales.</p>
+   <div class="t6s"><div class="t6p"><p>Lo aprendí en 15 años mirando marcas por dentro: cada punto de contacto es un territorio, y si uno falla, la pauta termina pagando la diferencia. Por eso no trabajo canales sueltos. Reviso los seis territorios de tu marca, uno por uno, porque es la única forma que conozco de lograr performance de calidad y resultados reales.</p><div class="sig"><img src="osvaldo.jpg" alt="" width="44" height="44"><span><b>Osvaldo Hernández</b><small>Así trabajo con cada marca</small></span></div></div>
    <div class="chain" aria-hidden="true"><i style="background:#F3F3EF"></i><i style="background:#00E07A"></i><i style="background:#9B8CFF"></i><i style="background:#FFC83D"></i><i style="background:#FF6B4A"></i><i style="background:#b5b5ba"></i><b>= resultado real</b></div></div>
-   <h3 class="t6q">Seis preguntas que le hago a cada marca</h3>
+   <h3 class="t6q">Las seis preguntas que me hago con cada marca</h3>
   </div>
   <div class="hub rv" id="hub">
    <svg id="lines" aria-hidden="true"></svg>
@@ -192,9 +194,9 @@ nav{display:flex;flex-wrap:wrap;align-items:center;gap:22px;font-size:15px}nav a
   <div class="det rv" id="det" aria-live="polite">
    <div class="dh"><span class="mono" id="dN"></span><b id="dQ"></b></div>
    <div class="dg3">
-    <div><span class="mono">QUÉ REVISO</span><ul id="dR"></ul></div>
-    <div><span class="mono">QUÉ MIDO</span><div class="kpi" id="dM"></div></div>
-    <div><span class="mono">CÓMO MUEVE TU PERFORMANCE</span><p id="dI"></p></div>
+    <div><span class="mono">LO QUE REVISO</span><ul id="dR"></ul></div>
+    <div><span class="mono">LO QUE MIDO</span><div class="kpi" id="dM"></div></div>
+    <div><span class="mono">POR QUÉ ME IMPORTA</span><p id="dI"></p></div>
    </div>
    <div class="dots" id="dots"></div>
    </div>
@@ -223,7 +225,7 @@ nav{display:flex;flex-wrap:wrap;align-items:center;gap:22px;font-size:15px}nav a
 .ph .mono{font-size:13px;display:flex;justify-content:space-between}
 .ph h3{font-size:clamp(28px,3vw,36px);letter-spacing:-.02em;line-height:1.05}
 .pb{height:4px;background:rgba(11,11,12,.15);border-radius:2px;overflow:hidden;margin-top:6px}.pb i{display:block;height:100%;background:var(--k);width:0}
-.pb i.go{animation:fill 3s linear forwards}@keyframes fill{to{width:100%}}
+.pb i.go{animation:fill 5s linear forwards}@keyframes fill{to{width:100%}}
 .pbody{padding:24px 30px 30px;display:flex;flex-direction:column;gap:10px}
 .pbody p{color:var(--m);margin-bottom:6px}
 .it{display:flex;gap:14px;align-items:start;padding:12px 0;border-top:1px solid #ececE6;animation:itin .5s both}
@@ -261,18 +263,69 @@ nav{display:flex;flex-wrap:wrap;align-items:center;gap:22px;font-size:15px}nav a
 
 <style>
 .why{background:var(--l);border-radius:28px;padding:clamp(28px,5vw,56px);display:flex;flex-wrap:wrap;gap:36px;align-items:center}
-.why>div:first-child{flex:999 1 440px;display:flex;flex-direction:column;gap:14px}
+.why>div:nth-child(2){flex:999 1 400px;display:flex;flex-direction:column;gap:14px}
+.ph0{margin:0;flex:0 1 260px;position:relative;border-radius:22px;overflow:hidden;align-self:stretch;min-height:300px;background:var(--k)}
+.ph0 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph0 figcaption{position:absolute;left:12px;right:12px;bottom:12px;background:var(--k);color:var(--p);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column}
+.ph0 figcaption span{font-size:12px;color:var(--g)}
+.cap{background:rgba(255,255,255,.45);border-radius:16px;padding:16px 18px;font-size:16px!important}
+@media(max-width:700px){.ph0{flex-basis:100%;min-height:0;aspect-ratio:1}}
 .why p{font-size:18px;max-width:580px}
 .chips{flex:1 1 300px;display:flex;flex-direction:column;gap:12px}
 .chips div{background:var(--k);color:var(--p);border-radius:16px;padding:16px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
 </style>
 <section class="w rv" style="padding-bottom:90px">
   <div class="why">
-    <div><div class="mono" style="font-size:13px">POR QUÉ YO</div><h2>15 años mirando marcas por dentro. Y con tiendas propias.</h2><p>Vengo de agencia, enseño marketing digital y opero mis propios e-commerce. Lo que te recomiendo lo pruebo primero en casa, y lo ejecuto yo mismo en la tuya.</p></div>
-    <div class="chips"><div><b>Certificaciones</b><span class="mono sm">Google · Meta · HubSpot · Claude</span></div><div><b>Tiendas propias</b><span class="mono sm">LoNecesitabas · Cosycat</span></div><div><b>Clientes</b><span class="mono sm">Victoria Raveau · ozCoffee</span></div></div>
+    <figure class="ph0"><img src="osvaldo.jpg" alt="Osvaldo Hernández" width="400" height="400"><figcaption><b>Osvaldo Hernández</b><span class="mono">Estratega digital · Docente</span></figcaption></figure>
+    <div><div class="mono" style="font-size:13px">POR QUÉ YO</div><h2>15 años mirando marcas por dentro. Y con tiendas propias.</h2><p>Vengo de agencia, enseño marketing digital y opero mis propios e-commerce. Lo que te recomiendo lo pruebo primero en casa, y lo ejecuto yo mismo en la tuya.</p>
+    <p class="cap"><b>¿Una sola persona puede con todo?</b> Sí, porque trabajo con pocas marcas a la vez y me apoyo en herramientas propias hechas con IA, que hacen en minutos lo que antes tomaba días. Tu marca recibe atención real, no un ejecutivo de cuentas.</p></div>
+    <div class="chips"><div><b>Certificaciones</b><span class="mono sm">Google · Meta · HubSpot · Claude</span></div><div><b>Tienda propia</b><span class="mono sm">LoNecesitabas.cl</span></div><div><b>Clientes</b><span class="mono sm">Marcas e-commerce de distintos rubros</span></div><div><b>Pocas marcas a la vez</b><span class="mono sm">Atención 100% personalizada</span></div></div>
   </div>
 </section>
 
+<style>
+.res{padding-block:0 90px}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.case{background:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.case .mono{font-size:12px;color:#55555a}.case h3{font-size:22px}
+.case .n{font-size:52px;font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--k)}
+.case .n i{font-style:normal;display:inline-block;background:var(--a);border-radius:10px;padding:0 10px}
+.case p{color:var(--m);font-size:15px}
+.ms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ms div{background:var(--p);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}.ms b{font-size:15px;letter-spacing:-.01em;white-space:nowrap}.ms span{font-size:12px;color:#55555a}
+.cases .case{min-height:100%}
+.q2{margin-top:18px;background:var(--k);color:var(--p);border-radius:24px;padding:clamp(22px,3vw,32px);display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+.q2 blockquote{margin:0;flex:999 1 420px;font-size:clamp(19px,2vw,24px);line-height:1.35}.q2 span{flex:1 1 200px;color:#b5b5ba;font-size:14px}
+.phn{font-size:12px;color:#8c8c92;margin-top:12px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.plan{border-radius:26px;padding:clamp(24px,3vw,34px);display:flex;flex-direction:column;gap:14px}
+.plan h3{font-size:30px;letter-spacing:-.02em}.plan .pr{font-size:15px}.plan .pr b{font-size:28px;letter-spacing:-.02em}
+.plan ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;flex:1}
+.plan li{display:flex;gap:10px}.plan li::before{content:"✓";font-weight:700}
+.plan .btn{align-self:start;margin-top:8px}
+</style>
+<section class="w res" id="resultados">
+  <div class="head rv"><h2>Resultados reales.</h2><p>Lo que pasa cuando los seis territorios trabajan juntos.</p></div>
+  <div class="cases rv">
+    <div class="case" style="--a:var(--g)"><span class="mono">ESTRATEGIA + PAUTA + TIENDA</span><h3>Marca de ropa</h3><div class="n"><i>18x</i></div><span class="mono" style="color:var(--k)">ROAS EN PAUTA · ÚLTIMOS 3 MESES</span>
+      <div class="ms"><div><b>$4,5M</b><span>invertidos</span></div><div><b>$81,4M</b><span>en ventas</span></div><div><b>$18</b><span>por cada $1</span></div></div>
+      <p>Estrategia, pauta y tienda trabajando juntas: por cada peso invertido en pauta volvieron 18 en ventas.</p></div>
+    <div class="case" style="--a:var(--l)"><span class="mono">META ADS + ESTRATEGIA</span><h3>Arena de gatos</h3><div class="n"><i>3,8x</i></div><span class="mono" style="color:var(--k)">ROAS EN META ADS · ÚLTIMOS 3 MESES</span>
+      <div class="ms"><div><b>125</b><span>compras</span></div><div><b>USD 12,33</b><span>por compra</span></div><div><b>USD 5.858</b><span>en ventas</span></div></div>
+      <p>Campañas de venta optimizadas a compra: cada dólar invertido volvió casi cuatro veces en ventas.</p></div>
+  </div>
+  <p class="phn mono">Resultados reales de campañas gestionadas por mí, con datos de tres meses. Montos de la marca de ropa en pesos chilenos.</p>
+</section>
+<section class="w res" id="formas">
+  <div class="head rv"><h2>Dos formas de trabajar conmigo.</h2><p>Puedes partir con un proyecto acotado y, si funciona, seguir de forma continua.</p></div>
+  <div class="plans rv">
+    <div class="plan" style="background:#fff"><span class="mono" style="font-size:13px">PROYECTO PUNTUAL</span><h3>Para entender y decidir</h3>
+      <ul><li>Benchmark de competencia con Radar</li><li>Auditoría de pauta, marcaje o ecosistema</li><li>Estrategia de marca o estrategia digital</li><li>Entrega con presentación en vivo</li></ul>
+      <a class="btn o" href="#diagnostico">Cotizar un proyecto</a></div>
+    <div class="plan" style="background:var(--g)"><span class="mono" style="font-size:13px">ACOMPAÑAMIENTO MENSUAL</span><h3>Para que pase, mes a mes</h3>
+      <ul><li>Estrategia y ejecución en los territorios que tu marca necesita</li><li>Gestión de pauta, contenido, email y tienda</li><li>Monitor en vivo incluido</li><li>Reunión mensual de resultados conmigo</li></ul>
+      <a class="btn" href="#diagnostico">Partir con el diagnóstico gratis →</a></div>
+  </div>
+</section>
 <style>
 .tsec{background:var(--k);color:var(--p);padding-block:90px}
 .tsec .head p{color:#b5b5ba}
@@ -304,18 +357,18 @@ nav{display:flex;flex-wrap:wrap;align-items:center;gap:22px;font-size:15px}nav a
   <div class="tools">
    <div class="tool rv" style="--a:var(--g)">
     <div class="scr"><div class="kp"><div>Visitas ahora<b id="vis">52</b></div><div>Ventas hoy<b id="vhoy">23</b></div><div>MER<b>4,4x</b></div></div><svg id="spark" viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"><path id="sa" fill="rgba(0,224,122,.15)"/><path id="sl" fill="none" stroke="#00E07A" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></div>
-    <h3>Monitor</h3><p>Tu web, tu pauta y tus redes en un solo panel, en vivo. Incluido para clientes.</p><a href="https://wa.me/56951179298?text=Hola%20Osvaldo%2C%20quiero%20ver%20una%20demo%20de%20Monitor" target="_blank" rel="noopener" data-tool="monitor" data-ubicacion="demo_monitor">Quiero ver Monitor →</a>
+    <h3>Monitor</h3><p>Tu web, tu pauta y tus redes en un solo panel, en vivo. Incluido para clientes.</p><a href="https://ejemplo-ecosistema.vercel.app" target="_blank" rel="noopener" data-tool="monitor" data-ubicacion="demo_monitor">Ver demo en vivo →</a>
    </div>
    <div class="tool rv" style="--a:var(--c)">
     <div class="scr"><div class="rad" aria-hidden="true"><div class="sw"></div><i class="bl" style="left:30%;top:28%"></i><i class="bl" style="left:68%;top:40%;animation-delay:1s"></i><i class="bl" style="left:45%;top:72%;animation-delay:2.1s"></i></div><div class="feed" id="feed"></div></div>
-    <h3>Radar</h3><p>Qué publican, qué anuncian y qué dicen tus competidores en Meta, Google y LinkedIn.</p><a href="https://wa.me/56951179298?text=Hola%20Osvaldo%2C%20quiero%20ver%20una%20demo%20de%20Radar" target="_blank" rel="noopener" data-tool="radar" data-ubicacion="demo_radar">Quiero ver Radar →</a>
+    <h3>Radar</h3><p>Qué publican, qué anuncian y qué dicen tus competidores en Meta, Google y LinkedIn.</p><a href="https://radarejemplo.vercel.app" target="_blank" rel="noopener" data-tool="radar" data-ubicacion="demo_radar">Ver demo en vivo →</a>
    </div>
    <div class="tool rv" style="--a:var(--l)">
     <div class="scr"><div class="bars" aria-hidden="true"><span style="animation-delay:0s"></span><span style="animation-delay:-.6s;background:var(--y)"></span><span style="animation-delay:-1.2s"></span><span style="animation-delay:-1.8s;background:var(--g)"></span><span style="animation-delay:-2.4s"></span><span style="animation-delay:-3s;background:var(--c)"></span></div><div class="sug"><b>✦</b><span id="sugT">Próximo mes: más reels mostrando el producto en uso.</span></div></div>
-    <h3>SocialBrief</h3><p>Lee tu último mes de contenido y te dice qué crear el próximo para que aporte a las ventas.</p><a href="https://wa.me/56951179298?text=Hola%20Osvaldo%2C%20quiero%20ver%20una%20demo%20de%20SocialBrief" target="_blank" rel="noopener" data-tool="socialbrief" data-ubicacion="demo_socialbrief">Quiero ver SocialBrief →</a>
+    <h3>SocialBrief</h3><p>Lee tu último mes de contenido y te dice qué crear el próximo para que aporte a las ventas.</p><a href="https://traki-gules.vercel.app" target="_blank" rel="noopener" data-tool="socialbrief" data-ubicacion="demo_socialbrief">Ver demo en vivo →</a>
    </div>
   </div>
-  <p class="note mono rv" style="margin-top:18px">Demos con datos ilustrativos</p>
+  <p class="note mono rv" style="margin-top:18px">Animaciones con datos ilustrativos · las demos en vivo usan una marca de ejemplo</p>
  </div>
 </section>
 
@@ -393,17 +446,17 @@ setInterval(()=>{iT.style.opacity=0;setTimeout(()=>{ii=(ii+1)%ins.length;iT.text
 
 // preguntas
 const Q=[
- ['Marca','#F3F3EF','¿Se entiende por qué elegirte a ti y no a tu competencia?','Si no te eligen, ningún canal alcanza.',['Posicionamiento frente a tu competencia','Propuesta de valor y mensajes clave','Coherencia en todos los puntos de contacto'],['Búsquedas de marca','Tráfico directo','CTR de anuncios'],'Una marca clara abarata cada clic: el anuncio convence antes de que pagues por él.'],
- ['Pauta','#00E07A','¿Qué campaña trae ventas y cuál solo trae clics?','Cada peso, donde está vendiendo.',['Estructura de campañas y públicos','Creatividades que rinden y las que no','Reparto del presupuesto por canal'],['ROAS','CPA','MER','Costo por nuevo cliente'],'Cada peso va a la campaña que vende, no a la que trae más clics.'],
- ['RRSS orgánicas','#9B8CFF','¿Tu contenido aporta al negocio o solo a los likes?','Contenido que mueve ventas, no solo alcance.',['Líneas de contenido y formatos','Frecuencia y horarios','Comunidad y conversación'],['Alcance a no seguidores','Guardados y compartidos','Ventas asistidas'],'El contenido calienta a tu audiencia y hace que la pauta convierta más barato.'],
- ['Email','#FFC83D','¿Tus correos venden o solo se abren?','El canal más rentable, casi siempre subusado.',['Flujos de bienvenida, carrito y postcompra','Segmentación de tu base','Calendario de campañas'],['Ingresos por envío','Tasa de clic','Recompra'],'Recupera ventas que la pauta ya pagó y convierte compradores en clientes que vuelven.'],
- ['Tienda','#FF6B4A','¿En qué paso se te cae la compra?','Cada paso del checkout cuenta.',['Fichas de producto','Checkout, envíos y medios de pago','Velocidad y experiencia móvil'],['Tasa de conversión','Abandono de carrito','Ticket promedio'],'Una tienda que convierte mejor multiplica el resultado de todos los canales.'],
- ['Medición','#b5b5ba','¿Los números de cada plataforma cuadran entre sí?','Sin datos confiables, todo es intuición.',['GA4 y Tag Manager','Píxel y API de Conversiones','Atribución entre canales'],['Compras registradas vs. reales','Consistencia entre plataformas'],'Sin datos confiables, la pauta optimiza a ciegas. Con ellos, aprende rápido.']
+ ['Marca','#F3F3EF','¿Se entiende por qué elegirte a ti y no a tu competencia?','Si no te eligen, ningún canal alcanza.',['Posicionamiento frente a tu competencia','Propuesta de valor y mensajes clave','Coherencia en todos los puntos de contacto'],['Búsquedas de marca','Tráfico directo','CTR de anuncios'],'Si no se entiende por qué elegirte, ningún anuncio alcanza. Por eso siempre parto por aquí: una marca clara abarata cada clic.'],
+ ['Pauta','#00E07A','¿Qué campaña trae ventas y cuál solo trae clics?','Cada peso, donde está vendiendo.',['Estructura de campañas y públicos','Creatividades que rinden y las que no','Reparto del presupuesto por canal'],['ROAS','CPA','MER','Costo por nuevo cliente'],'Quiero que cada peso de tu inversión esté donde vende, no donde trae más clics. Lo reviso todas las semanas.'],
+ ['RRSS orgánicas','#9B8CFF','¿Tu contenido aporta al negocio o solo a los likes?','Contenido que mueve ventas, no solo alcance.',['Líneas de contenido y formatos','Frecuencia y horarios','Comunidad y conversación'],['Alcance a no seguidores','Guardados y compartidos','Ventas asistidas'],'Busco contenido que caliente a tu audiencia, porque cuando el orgánico funciona, la pauta convierte más barato.'],
+ ['Email','#FFC83D','¿Tus correos venden o solo se abren?','El canal más rentable, casi siempre subusado.',['Flujos de bienvenida, carrito y postcompra','Segmentación de tu base','Calendario de campañas'],['Ingresos por envío','Tasa de clic','Recompra'],'Es el canal que más veo subusado. Recupera ventas que la pauta ya pagó y convierte compradores en clientes que vuelven.'],
+ ['Tienda','#FF6B4A','¿En qué paso se te cae la compra?','Cada paso del checkout cuenta.',['Fichas de producto','Checkout, envíos y medios de pago','Velocidad y experiencia móvil'],['Tasa de conversión','Abandono de carrito','Ticket promedio'],'Puedo traerte el mejor tráfico, pero si la tienda no convierte, se pierde. Por eso la reviso como si fuera mía.'],
+ ['Medición','#b5b5ba','¿Los números de cada plataforma cuadran entre sí?','Sin datos confiables, todo es intuición.',['GA4 y Tag Manager','Píxel y API de Conversiones','Atribución entre canales'],['Compras registradas vs. reales','Consistencia entre plataformas'],'No tomo decisiones a ciegas. Antes de mover un peso, me aseguro de que los números cuadren.']
 ];
 const cL=$('#cL'),cR=$('#cR'),hub=$('#hub'),svg=$('#lines'),core=$('#core'),cTxt=$('#cTxt');
 const btns=Q.map((q,i)=>{const b=document.createElement('button');b.className='q';b.style.setProperty('--a',q[1]);
  const tg=document.createElement('span');tg.className='tag';tg.textContent='T'+(i+1)+' · '+q[0];const tx=document.createElement('b');tx.textContent=q[2];b.append(tg,tx);
- b.addEventListener('click',()=>{act(i);clearInterval(qt);qt=setInterval(nx,6000)});(i<3?cL:cR).append(b);return b});
+ b.addEventListener('click',()=>{act(i);stopQ()});(i<3?cL:cR).append(b);return b});
 const NS='http://www.w3.org/2000/svg';const paths=Q.map(()=>{const p=document.createElementNS(NS,'path');svg.append(p);return p});
 function draw(){const H=hub.getBoundingClientRect(),C=core.getBoundingClientRect();if(getComputedStyle(svg).display==='none')return;
  svg.setAttribute('viewBox',`0 0 ${H.width} ${H.height}`);const cx=C.left-H.left+C.width/2,cy=C.top-H.top+C.height/2,r=C.width/2;
@@ -411,7 +464,7 @@ function draw(){const H=hub.getBoundingClientRect(),C=core.getBoundingClientRect
   const ex=cx+(L?-r:r)*0.92,ey=cy+(y-cy)*0.35,mx=(x+ex)/2;paths[i].setAttribute('d',`M${x},${y} C${mx},${y} ${mx},${ey} ${ex},${ey}`)})}
 const ro=new ResizeObserver(draw);ro.observe(hub);
 const det=$('#det'),dots=$('#dots');
-const dbs=Q.map((q,i)=>{const d=document.createElement('button');d.setAttribute('aria-label','Territorio '+(i+1)+': '+q[0]);d.append(document.createElement('i'));d.addEventListener('click',()=>{act(i);clearInterval(qt);qt=setInterval(nx,6000)});dots.append(d);return d});
+const dbs=Q.map((q,i)=>{const d=document.createElement('button');d.setAttribute('aria-label','Territorio '+(i+1)+': '+q[0]);d.append(document.createElement('i'));d.addEventListener('click',()=>{act(i);stopQ()});dots.append(d);return d});
 function detail(i){const q=Q[i];det.style.setProperty('--a',q[1]);$('#dN').textContent='TERRITORIO '+(i+1)+' DE 6 · '+q[0].toUpperCase();$('#dQ').textContent=q[2];
  const r=$('#dR');r.textContent='';q[4].forEach(x=>{const l=document.createElement('li');l.textContent=x;r.append(l)});
  const m=$('#dM');m.textContent='';q[5].forEach(x=>{const k=document.createElement('span');k.textContent=x;m.append(k)});
@@ -421,7 +474,9 @@ function detail(i){const q=Q[i];det.style.setProperty('--a',q[1]);$('#dN').textC
 let qa=-1;function act(i){qa=i;detail(i);btns.forEach((b,j)=>b.classList.toggle('on',j===i));paths.forEach((p,j)=>{p.classList.toggle('on',j===i);p.style.setProperty('--a',Q[j][1])});
  core.style.setProperty('--a',Q[i][1]);cTxt.style.opacity=0;setTimeout(()=>{cTxt.textContent=Q[i][3];cTxt.style.opacity=1},250)}
 const nx=()=>act((qa+1)%Q.length);act(0);let qt=setInterval(nx,6000);
-det.addEventListener('mouseenter',()=>clearInterval(qt));det.addEventListener('mouseleave',()=>{clearInterval(qt);qt=setInterval(nx,6000)});
+let qMan=false;function stopQ(){qMan=true;clearInterval(qt);dbs.forEach(d=>d.classList.remove('on'));hub.classList.add('man')}
+det.addEventListener('mouseenter',()=>{if(!qMan)clearInterval(qt)});det.addEventListener('mouseleave',()=>{if(!qMan){clearInterval(qt);qt=setInterval(nx,6000)}});
+const qo=new IntersectionObserver(es=>{if(qMan)return;clearInterval(qt);if(es[0].isIntersecting)qt=setInterval(nx,6000)});qo.observe(hub);
 
 // ciclo entender-decidir-ejecutar
 const ST=[
@@ -430,7 +485,7 @@ const ST=[
  {c:'#FF6B4A',k:'03 · EJECUTAR',s:'Lo hago yo',t:'Hacer que pase',p:'Y lo llevo a la cancha yo mismo, con todo conectado.',it:[['Gestión de pauta','Meta, Google y TikTok, optimizadas a venta.'],['Contenido con datos','Líneas de contenido según lo que aporta.'],['Email marketing','Flujos automáticos, campañas y segmentos.'],['Tienda Shopify','Diseño, pagos, envíos y catálogo conectado.']]}
 ];
 const cyc=$('#cyc'),nds=[...document.querySelectorAll('.nd')],trail=$('#trail'),dot=$('#dot'),glow=$('#glow'),pB=$('#pB');
-const C=2*Math.PI*150,TL=150,D=4200,DW=3000;
+const C=2*Math.PI*150,TL=150,D=6200,DW=5000;let man=-1;
 function show(i){const s=ST[i];cyc.style.setProperty('--sc',s.c);nds.forEach((n,j)=>n.classList.toggle('on',j===i));
  $('#pK').textContent=s.k;$('#pS').textContent=s.s;$('#pT').textContent=s.t;
  const L=$('#pL');L.textContent='';const p=document.createElement('p');p.textContent=s.p;L.append(p);
@@ -440,9 +495,9 @@ function pos(a){const r=a*Math.PI/180;const x=200+150*Math.sin(r),y=200-150*Math
  const s=a/360*C;trail.style.strokeDasharray=`${Math.min(TL,s+.01)} ${C}`;trail.style.strokeDashoffset=-(Math.max(0,s-TL))}
 const ez=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 let c0=performance.now(),cur=-1;
-function tick(now){const t=now-c0,k=Math.floor(t/D)%3,r=t%D;let a=k*120;if(r>=DW)a+=120*ez((r-DW)/(D-DW));pos(a%360);
+function tick(now){if(man>=0){pos(man*120);requestAnimationFrame(tick);return}const t=now-c0,k=Math.floor(t/D)%3,r=t%D;let a=k*120;if(r>=DW)a+=120*ez((r-DW)/(D-DW));pos(a%360);
  if(k!==cur){cur=k;show(k)}requestAnimationFrame(tick)}
-nds.forEach((n,i)=>n.addEventListener('click',()=>{c0=performance.now()-i*D;cur=-1;if(R){show(i);pos(i*120)}}));
+nds.forEach((n,i)=>n.addEventListener('click',()=>{man=i;show(i);pB.classList.remove('go');pos(i*120)}));
 if(R){show(0);pos(0)}else requestAnimationFrame(tick);
 
 // monitor
