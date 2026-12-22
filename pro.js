@@ -5,6 +5,8 @@
   var root = document.documentElement;
 
   /* ---------- Medición: GTM (dataLayer) + Meta Pixel ---------- */
+  // Aviso por WhatsApp (api/aviso.js). Si falla, no afecta al formulario.
+  function avisar(n, c, d) { try { fetch('/api/aviso', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nombre: n, contacto: c.filter(Boolean).join(' · '), detalle: d, origen: location.pathname }) }).catch(function () {}); } catch (e) {} }
   function track(gaEvent, fbEvent, params) {
     try { window.dataLayer = window.dataLayer || []; window.dataLayer.push(Object.assign({ event: gaEvent }, params || {})); } catch (e) {}
     try { if (window.fbq && fbEvent) window.fbq('track', fbEvent, params || {}); } catch (e) {}
@@ -272,6 +274,7 @@
         done.querySelector('p').textContent = c
           ? (c.open ? 'Recibí tu inscripción a ' + c.title + '. Te escribo por WhatsApp en menos de 24 h con los contenidos, valores y formas de pago.' : 'Quedaste en la lista de espera de ' + c.title + '. Te aviso primero cuando abran las inscripciones.')
           : 'Recibí tus datos. Te escribo por WhatsApp en menos de 24 h para agendar nuestra reunión de 30 minutos.';
+        avisar(data.nombre, [data.whatsapp, data.correo], c ? data.tipo + ': ' + c.title : 'Contacto web');
         form.hidden = true; done.hidden = false;
         track('generate_lead', 'Lead', kind === 'academia'
           ? { form: 'academia', curso: c.title, tipo: data.tipo, pagina: location.pathname }

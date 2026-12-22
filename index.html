@@ -532,6 +532,7 @@ setInterval(()=>{sT.style.opacity=0;setTimeout(()=>{si=(si+1)%S.length;sT.textCo
 
 document.fonts&&document.fonts.ready.then(draw);
 // medición (GTM dataLayer + Meta Pixel)
+function avisar(n, c, d) { try { fetch('/api/aviso', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nombre: n, contacto: c.filter(Boolean).join(' · '), detalle: d, origen: location.pathname }) }).catch(function () {}); } catch (e) {} }
 function track(ga,fb,p){try{window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({event:ga},p||{}))}catch(e){}try{if(window.fbq&&fb)window.fbq('track',fb,p||{})}catch(e){}}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'',w=a.getAttribute('data-ubicacion')||'otro';
  if(h.includes('wa.me'))track('whatsapp_click','Contact',{ubicacion:w,pagina:location.pathname});
@@ -548,6 +549,7 @@ f.addEventListener('submit',e=>{e.preventDefault();if(fb.disabled)return;
  const lb=fb.textContent;fb.disabled=true;fb.textContent='Enviando…';
  fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
  .then(r=>{if(!r.ok)throw 0;const n=(d.nombre||'').trim().split(' ')[0];$('#fdT').textContent='¡Listo'+(n?', '+n:'')+'!';f.hidden=true;$('#fdone').hidden=false;
+  avisar(d.nombre,[d.whatsapp,d.correo],[d.marca,d.necesidad].filter(Boolean).join(' · '));
   track('generate_lead','Lead',{form:'contacto',necesidad:d.necesidad,pagina:location.pathname})})
  .catch(()=>{fe.textContent='No pude enviar el formulario. Escríbeme por WhatsApp al +56 9 5117 9298 o a osvaldo.hernandez.o@gmail.com.';fe.hidden=false;fb.disabled=false;fb.textContent=lb})});
 }

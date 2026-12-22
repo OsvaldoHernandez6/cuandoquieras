@@ -353,6 +353,8 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 function track(ga,fb,p,custom){p=p||{};
  try{gtag('event',ga,Object.assign({send_to:GA},p))}catch(e){}
  try{if(fb&&window.fbq)fbq(custom?'trackCustom':'track',fb,p)}catch(e){}}
+// Aviso por WhatsApp (api/aviso.js). Si falla, no afecta al formulario.
+function avisar(n, c, d) { try { fetch('/api/aviso', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nombre: n, contacto: c.filter(Boolean).join(' · '), detalle: d, origen: location.pathname }) }).catch(function () {}); } catch (e) {} }
 var P={value:65000,currency:'CLP'};
 track('view_item','ViewContent',Object.assign({content_name:'Informe de competencia'},P));
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;
@@ -375,7 +377,7 @@ f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;$('fe'
  var ct=new AbortController(),to=setTimeout(function(){ct.abort()},15000);
  fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',signal:ct.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)})
  .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw 0})})
- .then(function(){track('generate_lead','Lead',Object.assign({content_name:'Informe de competencia'},P));
+ .then(function(){avisar(n,[m],'Informe de competencia: '+b+(d.utm_content?' · '+d.utm_content:''));track('generate_lead','Lead',Object.assign({content_name:'Informe de competencia'},P));
   $('on').textContent=n.split(' ')[0];$('om').textContent=b;$('oe').textContent=m;
   $('ow').href='https://wa.me/56951179298?text='+encodeURIComponent('Hola, soy '+n+' de '+b+'. Pedí un informe de competencia y quiero analizar estas marcas:\n1. \n2. \n3. \n4. \n5. ');
   f.hidden=true;$('ok').hidden=false;$('ok').focus({preventScroll:true});$('comprar').scrollIntoView({block:'center'})})

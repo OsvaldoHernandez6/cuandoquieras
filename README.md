@@ -59,3 +59,22 @@ En `main.js` cambia `open: false` a `open: true` en ese curso, y actualiza su la
 | Empieza el formulario | `form_inicio` | InicioFormulario |
 | Envía el formulario | `generate_lead` (65000 CLP) | Lead (65000 CLP) |
 | Clic en WhatsApp | `whatsapp_click` | Contact |
+
+
+## Aviso por WhatsApp de cada contacto
+- `api/aviso.js` escribe al +56 9 5117 9298 cuando se envía cualquier formulario del sitio. Es un aviso adicional: el correo de FormSubmit sigue igual y, si WhatsApp falla, el formulario no se ve afectado.
+- Usa la API oficial de WhatsApp (Meta). Variables en Vercel: `WHATSAPP_TOKEN` y `WHATSAPP_PHONE_ID`. Sin ellas no envía nada.
+- Plantilla `nuevo_contacto`, categoría Utilidad, idioma Español (`es`), variables con nombre:
+
+```
+Nuevo contacto en cuandoquieras.cl
+
+Nombre: {{nombre}}
+Contacto: {{contacto}}
+Detalle: {{detalle}}
+Origen: {{origen}}
+
+Ya tienes sus datos en tu correo.
+```
+
+- Si no llega un aviso, revisa en Vercel > Logs las llamadas a `/api/aviso`: ahí queda el motivo que entrega Meta.

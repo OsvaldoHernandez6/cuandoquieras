@@ -11,6 +11,8 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Medición: GTM (dataLayer) + Meta Pixel ---------- */
+  // Aviso por WhatsApp (api/aviso.js). Si falla, no afecta al formulario.
+  function avisar(n, c, d) { try { fetch('/api/aviso', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nombre: n, contacto: c.filter(Boolean).join(' · '), detalle: d, origen: location.pathname }) }).catch(function () {}); } catch (e) {} }
   function track(gaEvent, fbEvent, params) {
     try { window.dataLayer = window.dataLayer || []; window.dataLayer.push(Object.assign({ event: gaEvent }, params || {})); } catch (e) {}
     try { if (window.fbq && fbEvent) window.fbq('track', fbEvent, params || {}); } catch (e) {}
@@ -185,6 +187,7 @@
         var head = card.querySelector('.fcard-h'); if (head) head.hidden = true;
         done.hidden = false;
         card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        avisar(data.nombre, [data.whatsapp, data.email], (data.tipo ? data.tipo + ': ' : '') + c.title);
         track('generate_lead', 'Lead', { form: 'inscripcion', curso: slug, tipo: data.tipo, pagina: location.pathname });
       }).catch(function () {
         err.textContent = 'No pudimos enviar el formulario. Escríbenos por WhatsApp al +56 9 5117 9298 o a osvaldo.hernandez.o@gmail.com.';
@@ -228,6 +231,7 @@
         var head = card.querySelector('.fcard-h'); if (head) head.hidden = true;
         done.hidden = false;
         card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        avisar(data.nombre, [data.whatsapp, data.email], [data.marca, data.servicios].filter(Boolean).join(' · '));
         track('generate_lead', 'Lead', { form: 'servicios', servicios: data.servicios, pagina: location.pathname });
       }).catch(function () {
         err.textContent = 'No pudimos enviar el formulario. Escríbenos por WhatsApp al +56 9 5117 9298 o a osvaldo.hernandez.o@gmail.com.';
