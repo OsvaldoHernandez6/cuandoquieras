@@ -353,6 +353,8 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 function track(ga,fb,p,custom){p=p||{};
  try{gtag('event',ga,Object.assign({send_to:GA},p))}catch(e){}
  try{if(fb&&window.fbq)fbq(custom?'trackCustom':'track',fb,p)}catch(e){}}
+// Clave pública de Web3Forms (llega por correo al crearla). Vacía: se sigue usando FormSubmit.
+var CLAVE='';
 var P={value:65000,currency:'CLP'};
 track('view_item','ViewContent',Object.assign({content_name:'Informe de competencia'},P));
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;
@@ -372,16 +374,17 @@ f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;$('fe'
  var bt=f.querySelector('button');busy=true;bt.disabled=true;bt.textContent='Enviando…';
  var d={nombre:n,email:m,marca:b,producto:'Informe de competencia · $65.000',_subject:'Nuevo informe de competencia: '+b,_template:'table',_captcha:'false',pagina:location.origin+location.pathname};
  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){if(q.get(k))d[k]=q.get(k).slice(0,120)});
- var ct=new AbortController(),to=setTimeout(function(){ct.abort()},15000);
- fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',signal:ct.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)})
+ var ct=new AbortController(),to=setTimeout(function(){ct.abort()},90000),lento=setTimeout(function(){var o=$('fe');o.style.color='#48484C';o.textContent='Está tardando más de lo normal. No cierres esta página.';o.hidden=false},9000);
+ if(CLAVE){d.access_key=CLAVE;d.subject=d._subject;d.from_name='cuando quieras';d.replyto=m;delete d._subject;delete d._template;delete d._captcha}
+ fetch(CLAVE?'https://api.web3forms.com/submit':f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',signal:ct.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)})
  .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw 0})})
  .then(function(){track('generate_lead','Lead',Object.assign({content_name:'Informe de competencia'},P));
   $('on').textContent=n.split(' ')[0];$('om').textContent=b;$('oe').textContent=m;
   $('ow').href='https://wa.me/56951179298?text='+encodeURIComponent('Hola, soy '+n+' de '+b+'. Pedí un informe de competencia y quiero analizar estas marcas:\n1. \n2. \n3. \n4. \n5. ');
   f.hidden=true;$('ok').hidden=false;$('ok').focus({preventScroll:true});$('comprar').scrollIntoView({block:'center'})})
- .catch(function(){var o=$('fe');o.innerHTML='No pudimos enviar tus datos. Intenta de nuevo o <a target="_blank" rel="noopener">escríbenos por WhatsApp</a>.';
+ .catch(function(){clearTimeout(lento);var o=$('fe');o.style.color='';o.innerHTML='No pudimos enviar tus datos. Intenta de nuevo o <a target="_blank" rel="noopener">escríbenos por WhatsApp</a>.';
   o.querySelector('a').href='https://wa.me/56951179298?text='+encodeURIComponent('Hola, soy '+n+' de '+b+'. Quiero comprar un informe de competencia. Mi correo es '+m);o.hidden=false})
- .finally(function(){clearTimeout(to);busy=false;bt.disabled=false;bt.textContent='Quiero comprar un informe'})});
+ .finally(function(){clearTimeout(to);clearTimeout(lento);busy=false;bt.disabled=false;bt.textContent='Quiero comprar un informe'})});
 function count(box){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  box.querySelectorAll('[data-n]').forEach(function(e,i){var n=+e.dataset.n,t0=performance.now()+300+i*400,set=function(v){e.textContent=e.dataset.p+v+e.dataset.s};set(0);
   (function go(t){var p=Math.max(0,Math.min(1,(t-t0)/1100));set(Math.round(n*(1-Math.pow(1-p,4))));if(p<1)requestAnimationFrame(go)})(performance.now())})}
