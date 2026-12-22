@@ -62,6 +62,8 @@ mark{background:linear-gradient(var(--mk,var(--k)),var(--mk,var(--k))) 0 0/100% 
 .btn:hover{transform:translateY(-2px)}.btn.g{background:var(--g);color:var(--k)}
 :focus-visible{outline:3px solid var(--l);outline-offset:3px}
 /* hero */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}.top a{flex:none;white-space:nowrap}.top .logo{padding:8px 0}
+.sitio{display:inline-flex;align-items:center;min-height:44px;font-size:15px;text-decoration:none;white-space:nowrap}.sitio{padding:0 18px;border:1.5px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:999px;transition:border-color .2s}.sitio:hover{border-color:currentColor}
 h2{isolation:isolate}
 .hero{overflow:clip;background:var(--bg,var(--g));color:var(--fg,var(--k));padding:28px 0 72px}
 .hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:76px;align-items:center;margin-top:44px}
@@ -188,7 +190,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}footer .l
  .bar{display:flex;position:fixed;z-index:9;left:0;right:0;bottom:0;align-items:center;justify-content:space-between;gap:14px;background:#fff;border-top:1.5px solid var(--k);padding:10px 20px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}
  .bar.on{transform:none;visibility:visible}.bar strong{font-size:26px;letter-spacing:-.04em;font-weight:600}.bar .btn{min-height:50px;padding:10px 20px;font-size:17px}
 }
-@media(max-width:400px){.w{padding:0 20px}.pr strong{font-size:42px}h1{font-size:38px}}@media(max-width:345px){.pr strong{font-size:32px}.pr p{font-size:17px}h1{font-size:33px!important}.keys dd{font-size:21px}}
+@media(max-width:360px){.sitio span{display:none}}@media(max-width:400px){.sitio{font-size:14px;padding:0 13px}.top .logo{font-size:21px}.w{padding:0 20px}.pr strong{font-size:42px}h1{font-size:38px}}@media(max-width:345px){.pr strong{font-size:32px}.pr p{font-size:17px}h1{font-size:33px!important}.keys dd{font-size:21px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}.js .tl i,.js .ch li,.js .nm svg,.js .gr li>span,.js .gr b,.js .dots li,.js .tl li::after{transform:none!important}.js .tl li>span,.js .can li,.js .rev .logo b{opacity:1!important}.js .ch li>span,.js .rev .logo span,.js mark[data-t]::after{clip-path:none!important}.js .ch u{display:none!important}}
 </style>
 </head>
@@ -199,7 +201,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}footer .l
 <main>
 <section class="hero" id="hero">
  <div class="w">
-  <div class="logo" role="img" aria-label="cuando quieras"><span>cuando quieras</span><b></b></div>
+  <div class="top"><a class="logo" href="/competencia" data-inicio aria-label="cuando quieras, volver a empezar"><span>cuando quieras</span><b></b></a><a class="sitio" href="https://www.cuandoquieras.cl/" data-cta="ir_al_sitio"><span>Ir a&nbsp;</span>cuandoquieras.cl</a></div>
   <div class="hg">
    <div>
     <h1 id="h1">¿Qué está hoy haciendo <mark>tu competencia?</mark></h1>
@@ -342,7 +344,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}footer .l
  <div class="w rv"><h2>Levantamos <mark data-t="la competencia">la competencia</mark><br>de tu marca.</h2><p>Hasta cinco competencias, listo en 3 días, por $65.000.</p><a class="btn" href="#comprar" data-cta="cierre">Quiero comprar un informe</a></div>
 </section>
 </main>
-<footer><div class="w rev"><a class="logo" href="/" aria-label="cuando quieras"><span>cuando quieras</span><b></b></a><a href="https://wa.me/56951179298" target="_blank" rel="noopener">WhatsApp</a><a href="https://instagram.com/cuandoquierascl" target="_blank" rel="noopener">Instagram</a><a href="/privacidad">Privacidad</a></div></footer>
+<footer><div class="w rev"><a class="logo" href="/competencia" data-inicio aria-label="cuando quieras, volver a empezar"><span>cuando quieras</span><b></b></a><a href="https://wa.me/56951179298" target="_blank" rel="noopener">WhatsApp</a><a href="https://instagram.com/cuandoquierascl" target="_blank" rel="noopener">Instagram</a><a href="/privacidad">Privacidad</a></div></footer>
 <div class="bar" id="bar"><strong>$65.000</strong><a class="btn" href="#comprar" data-cta="barra">Comprar informe</a></div>
 
 <script>
@@ -358,9 +360,11 @@ var CLAVE='0cf197fc-e424-4ac2-9e50-ebeda0924fb4';
 var P={value:65000,currency:'CLP'};
 track('view_item','ViewContent',Object.assign({content_name:'Informe de competencia'},P));
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;
+ // El logo reinicia la landing y conserva los UTM, para no perder el aviso de origen
+ if('inicio' in a.dataset&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();if('scrollRestoration' in history)history.scrollRestoration='manual';location.assign(location.pathname+location.search);return}
  if(a.href.indexOf('wa.me')>-1)track('whatsapp_click','Contact',{ubicacion:a.id==='ow'?'gracias':'landing'});
  if(a.dataset.demo)track('ver_ejemplo','VerEjemplo',{ubicacion:a.dataset.demo},true);
- if(a.dataset.cta)track('click_comprar',null,{ubicacion:a.dataset.cta});});
+ if(a.dataset.cta)track(a.dataset.cta==='ir_al_sitio'?'ir_al_sitio':'click_comprar',null,{ubicacion:a.dataset.cta});});
 var f=$('f'),started=false,busy=false;
 f.addEventListener('focusin',function(){if(started)return;started=true;track('form_inicio','InicioFormulario',{form:'informe_competencia'},true)});
 function err(i,m){var o=i.parentNode.querySelector('.er');if(o)o.remove();if(!m){i.removeAttribute('aria-invalid');i.removeAttribute('aria-describedby');return}
