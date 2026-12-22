@@ -152,6 +152,16 @@ footer .w{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}footer .l
 .win:hover .stk{transform:scale(1.07)}
 .stk::before,.stk::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--bb,var(--k));animation:ring 2.4s ease-out infinite}.stk::after{animation-delay:1.2s}
 @keyframes ring{from{transform:scale(1);opacity:1}to{transform:scale(1.6);opacity:0}}
+/* visor del ejemplo, dentro de la landing */
+.visor{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--k);color:#fff}
+.visor[open]{display:flex;flex-direction:column;animation:fad .25s}.visor::backdrop{background:var(--k)}
+html.vis{overflow:hidden}
+.vt{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 20px;padding-top:calc(6px + env(safe-area-inset-top));font-size:15px}
+.visor em{font-style:normal}.vt button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px 0 0;border:0;background:none;color:#fff;font:500 17px 'Space Grotesk',sans-serif;letter-spacing:-.02em;cursor:pointer}.vt span{color:#C9C9CE}
+.vm{flex:1;position:relative;background:var(--p);color:var(--k);display:grid;place-items:center}.vm iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vb{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
+.vb p{line-height:1.25;font-size:19px;letter-spacing:-.025em}.vb small{display:block;font-size:15px;letter-spacing:-.01em;color:#C9C9CE;margin-top:2px}
+.vb .btn{flex:none;min-height:52px;padding:12px 24px;font-size:18px;animation:late 1.2s 15s ease-in-out 3}@keyframes late{50%{box-shadow:0 0 0 9px rgba(0,224,122,.35)}}
 /* animaciones, como en los avisos */
 .wd{display:inline-block}
 .js h1 .wd,.js h1 mark{animation:rise .7s calc(.15s + var(--i)*.07s) cubic-bezier(.16,1,.3,1) both}
@@ -190,7 +200,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}footer .l
  .bar{display:flex;position:fixed;z-index:9;left:0;right:0;bottom:0;align-items:center;justify-content:space-between;gap:14px;background:#fff;border-top:1.5px solid var(--k);padding:10px 20px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}
  .bar.on{transform:none;visibility:visible}.bar strong{font-size:26px;letter-spacing:-.04em;font-weight:600}.bar .btn{min-height:50px;padding:10px 20px;font-size:17px}
 }
-@media(max-width:400px){.w{padding:0 20px}.pr strong{font-size:42px}h1{font-size:38px}}@media(max-width:460px){.sitio{font-size:14px;padding:0 13px}.top .logo{font-size:21px}}@media(max-width:374px){.sitio span{display:none}}@media(max-width:345px){.top .logo{font-size:19px}.sitio{font-size:13px;padding:0 10px}.pr strong{font-size:32px}.pr p{font-size:17px}h1{font-size:33px!important}.keys dd{font-size:21px}}
+@media(max-width:400px){.w{padding:0 20px}.pr strong{font-size:42px}h1{font-size:38px}}@media(max-width:460px){.vb{gap:10px;padding-left:16px;padding-right:16px}.vb p{font-size:16px}.vb small{font-size:14px}.vb .btn{font-size:16px;padding:12px 16px}.sitio{font-size:14px;padding:0 13px}.top .logo{font-size:21px}}@media(max-width:374px){.vb em{display:none}.vt{font-size:14px}.vt button{font-size:16px}.vt em{white-space:nowrap}.sitio span{display:none}}@media(max-width:345px){.top .logo{font-size:19px}.sitio{font-size:13px;padding:0 10px}.pr strong{font-size:32px}.pr p{font-size:17px}h1{font-size:33px!important}.keys dd{font-size:21px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}.js .tl i,.js .ch li,.js .nm svg,.js .gr li>span,.js .gr b,.js .dots li,.js .tl li::after{transform:none!important}.js .tl li>span,.js .can li,.js .rev .logo b{opacity:1!important}.js .ch li>span,.js .rev .logo span,.js mark[data-t]::after{clip-path:none!important}.js .ch u{display:none!important}}
 </style>
 </head>
@@ -345,6 +355,11 @@ footer .w{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}footer .l
 </section>
 </main>
 <footer><div class="w rev"><a class="logo" href="/competencia" data-inicio aria-label="cuando quieras, volver a empezar"><span>cuando quieras</span><b></b></a><a href="https://wa.me/56951179298" target="_blank" rel="noopener">WhatsApp</a><a href="https://instagram.com/cuandoquierascl" target="_blank" rel="noopener">Instagram</a><a href="/privacidad">Privacidad</a></div></footer>
+<dialog class="visor" id="visor" aria-label="Informe de ejemplo">
+ <div class="vt"><button type="button" id="vx"><i aria-hidden="true" style="font-style:normal">←</i>Volver</button><span>Ejemplo<em> con datos ficticios</em></span></div>
+ <div class="vm" id="vm"><p>Cargando ejemplo…</p></div>
+ <div class="vb"><p>Así, pero con tu marca<small>$65.000<em> · Listo en 3 días</em></small></p><button type="button" class="btn g" id="vc">Quiero mi informe</button></div>
+</dialog>
 <div class="bar" id="bar"><strong>$65.000</strong><a class="btn" href="#comprar" data-cta="barra">Comprar informe</a></div>
 
 <script>
@@ -359,14 +374,25 @@ function track(ga,fb,p,custom){p=p||{};
 var CLAVE='0cf197fc-e424-4ac2-9e50-ebeda0924fb4';
 var P={value:65000,currency:'CLP'};
 track('view_item','ViewContent',Object.assign({content_name:'Informe de competencia'},P));
+// El ejemplo se abre dentro de la landing: la persona no se va y tiene siempre a la vista el botón de compra
+var V=$('visor'),desde=0;
+function abrir(url){var i=document.createElement('iframe');i.src=url;i.title='Informe de ejemplo';$('vm').appendChild(i);
+ document.documentElement.classList.add('vis');V.showModal();desde=Date.now();history.pushState({visor:1},'')}
+function cerrar(comprar){if(!V.open)return;V.close();var i=$('vm').querySelector('iframe');if(i)i.remove();document.documentElement.classList.remove('vis');
+ if(history.state&&history.state.visor)history.replaceState(null,'');
+ track(comprar?'ejemplo_comprar':'ejemplo_cerrar',comprar?'EjemploComprar':null,{segundos:Math.round((Date.now()-desde)/1000)},true);
+ if(comprar){$('comprar').scrollIntoView({block:'center'});if(matchMedia('(hover:hover)').matches&&!f.hidden)$('nombre').focus({preventScroll:true})}}
+$('vx').addEventListener('click',function(){cerrar()});$('vc').addEventListener('click',function(){cerrar(true)});
+V.addEventListener('cancel',function(e){e.preventDefault();cerrar()});
+addEventListener('popstate',function(){if(!(history.state&&history.state.visor))cerrar()});
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;
  // El logo reinicia la landing y conserva los UTM, para no perder el aviso de origen
  if('inicio' in a.dataset&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();if('scrollRestoration' in history)history.scrollRestoration='manual';location.assign(location.pathname+location.search);return}
  if(a.href.indexOf('wa.me')>-1)track('whatsapp_click','Contact',{ubicacion:a.id==='ow'?'gracias':'landing'});
- if(a.dataset.demo)track('ver_ejemplo','VerEjemplo',{ubicacion:a.dataset.demo},true);
+ if(a.dataset.demo){track('ver_ejemplo','VerEjemplo',{ubicacion:a.dataset.demo},true);if(V.showModal&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();abrir(a.href)}}
  if(a.dataset.cta)track(a.dataset.cta==='ir_al_sitio'?'ir_al_sitio':'click_comprar',null,{ubicacion:a.dataset.cta});});
 var f=$('f'),started=false,busy=false;
-f.addEventListener('focusin',function(){if(started)return;started=true;track('form_inicio','InicioFormulario',{form:'informe_competencia'},true)});
+f.addEventListener('input',function(){if(started)return;started=true;track('form_inicio','InicioFormulario',{form:'informe_competencia'},true)});
 function err(i,m){var o=i.parentNode.querySelector('.er');if(o)o.remove();if(!m){i.removeAttribute('aria-invalid');i.removeAttribute('aria-describedby');return}
  i.setAttribute('aria-invalid','true');o=document.createElement('span');o.className='er';o.id=i.id+'-e';o.textContent=m;i.after(o);i.setAttribute('aria-describedby',o.id)}
 ['nombre','email','marca'].forEach(function(n){$(n).addEventListener('input',function(){err(this,'')})});

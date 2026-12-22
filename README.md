@@ -56,6 +56,9 @@ En `main.js` cambia `open: false` a `open: true` en ese curso, y actualiza su la
 |---|---|---|
 | Ve la oferta | `view_item` | ViewContent |
 | Abre el informe de ejemplo | `ver_ejemplo` | VerEjemplo |
+| Compra desde el ejemplo | `ejemplo_comprar` (con `segundos`) | EjemploComprar |
+| Cierra el ejemplo | `ejemplo_cerrar` (con `segundos`) | |
 | Empieza el formulario | `form_inicio` | InicioFormulario |
 | Envía el formulario | `generate_lead` (65000 CLP) | Lead (65000 CLP) |
 | Clic en WhatsApp | `whatsapp_click` | Contact |
+- El ejemplo se abre dentro de la landing (`#visor`, con la demo en un iframe). Si algún día la demo bloquea iframes, el visor quedará en blanco.
