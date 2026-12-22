@@ -251,7 +251,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}footer .l
    </dl>
   </div>
   <div class="card" id="comprar">
-    <form id="f" action="https://formsubmit.co/osvaldo.hernandez.o@gmail.com" method="POST" novalidate>
+    <form id="f" action="https://api.web3forms.com/submit" method="POST" novalidate>
      <h3>Pide tu informe</h3>
      <label for="nombre">Tu nombre<input id="nombre" name="nombre" autocomplete="name" required></label>
      <label for="email">Tu correo<input id="email" name="email" type="email" inputmode="email" autocomplete="email" required></label>
@@ -353,8 +353,8 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 function track(ga,fb,p,custom){p=p||{};
  try{gtag('event',ga,Object.assign({send_to:GA},p))}catch(e){}
  try{if(fb&&window.fbq)fbq(custom?'trackCustom':'track',fb,p)}catch(e){}}
-// Clave pública de Web3Forms (llega por correo al crearla). Vacía: se sigue usando FormSubmit.
-var CLAVE='';
+// Clave pública de Web3Forms: los datos llegan al correo de Osvaldo.
+var CLAVE='0cf197fc-e424-4ac2-9e50-ebeda0924fb4';
 var P={value:65000,currency:'CLP'};
 track('view_item','ViewContent',Object.assign({content_name:'Informe de competencia'},P));
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;
@@ -372,11 +372,10 @@ f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;$('fe'
  if(bad){bad.focus();return}
  if(f._honey.value)return;
  var bt=f.querySelector('button');busy=true;bt.disabled=true;bt.textContent='Enviando…';
- var d={nombre:n,email:m,marca:b,producto:'Informe de competencia · $65.000',_subject:'Nuevo informe de competencia: '+b,_template:'table',_captcha:'false',pagina:location.origin+location.pathname};
+ var d={nombre:n,email:m,marca:b,producto:'Informe de competencia · $65.000',subject:'Nuevo informe de competencia: '+b,from_name:'cuando quieras',replyto:m,access_key:CLAVE,pagina:location.origin+location.pathname};
  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){if(q.get(k))d[k]=q.get(k).slice(0,120)});
- var ct=new AbortController(),to=setTimeout(function(){ct.abort()},90000),lento=setTimeout(function(){var o=$('fe');o.style.color='#48484C';o.textContent='Está tardando más de lo normal. No cierres esta página.';o.hidden=false},9000);
- if(CLAVE){d.access_key=CLAVE;d.subject=d._subject;d.from_name='cuando quieras';d.replyto=m;delete d._subject;delete d._template;delete d._captcha}
- fetch(CLAVE?'https://api.web3forms.com/submit':f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',signal:ct.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)})
+ var ct=new AbortController(),to=setTimeout(function(){ct.abort()},30000),lento=setTimeout(function(){var o=$('fe');o.style.color='#48484C';o.textContent='Está tardando más de lo normal. No cierres esta página.';o.hidden=false},9000);
+ fetch(f.action,{method:'POST',signal:ct.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)})
  .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw 0})})
  .then(function(){track('generate_lead','Lead',Object.assign({content_name:'Informe de competencia'},P));
   $('on').textContent=n.split(' ')[0];$('om').textContent=b;$('oe').textContent=m;

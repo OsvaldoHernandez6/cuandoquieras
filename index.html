@@ -411,8 +411,7 @@ button.go{margin-top:6px;background:var(--g);color:var(--k);border:0;border-radi
   <div class="rv"><span class="pill mono">GRATIS · 30 MIN</span><h2>Diagnóstico de tu ecosistema digital.</h2><p>Reviso tu tienda, tus redes, tu pauta y tu email antes de la reunión. En 30 minutos te muestro qué está vendiendo, qué no y dónde pondría el foco.</p>
    <div class="chk"><div>✓ Qué canal vende de verdad</div><div>✓ Cómo aportan tus redes</div><div>✓ Qué tan bien rinde tu email</div><div>✓ Dónde se cae la compra</div></div></div>
   <div class="rv" style="flex:1 1 360px;display:flex;flex-direction:column">
-  <form id="f" action="https://formsubmit.co/osvaldo.hernandez.o@gmail.com" method="POST" novalidate style="flex:none">
-   <input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
+  <form id="f" action="https://api.web3forms.com/submit" method="POST" novalidate style="flex:none">
    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
    <b style="font-size:22px">Pide tu diagnóstico</b>
    <label>Nombre<input name="nombre" type="text" autocomplete="name" required></label>
@@ -532,6 +531,15 @@ setInterval(()=>{sT.style.opacity=0;setTimeout(()=>{si=(si+1)%S.length;sT.textCo
 
 document.fonts&&document.fonts.ready.then(draw);
 // medición (GTM dataLayer + Meta Pixel)
+function enviar(d) { // Web3Forms: envía los datos al correo de Osvaldo. La clave es pública.
+    var x = { access_key: '0cf197fc-e424-4ac2-9e50-ebeda0924fb4', from_name: 'cuando quieras' }, k;
+    for (k in d) if (['_template', '_captcha', '_honey', '_subject'].indexOf(k) < 0) x[k] = d[k];
+    x.subject = d._subject || 'Contacto web: cuando quieras';
+    if (d.email || d.correo) x.replyto = d.email || d.correo;
+    if (d._honey) x.botcheck = true;
+    return fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(x) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') throw new Error('send'); return r; }); });
+  }
 function track(ga,fb,p){try{window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({event:ga},p||{}))}catch(e){}try{if(window.fbq&&fb)window.fbq('track',fb,p||{})}catch(e){}}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'',w=a.getAttribute('data-ubicacion')||'otro';
  if(h.includes('wa.me'))track('whatsapp_click','Contact',{ubicacion:w,pagina:location.pathname});
@@ -539,14 +547,14 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
  else if(a.hasAttribute('data-curso'))track('click_curso',null,{curso:a.getAttribute('data-curso')});
  if(a.hasAttribute('data-tool'))track('click_herramienta',null,{herramienta:a.getAttribute('data-tool')})});
 document.querySelectorAll('[data-need]').forEach(a=>a.addEventListener('click',()=>{const sel=document.querySelector('#f select[name=necesidad]');if(sel)sel.value=a.dataset.need}));
-// formulario (FormSubmit)
+// formulario (Web3Forms)
 const f=$('#f'),fb=$('#fb'),fe=$('#ferr');
 f.addEventListener('submit',e=>{e.preventDefault();if(fb.disabled)return;
  const bad=[...f.querySelectorAll('[required]')].filter(x=>!x.checkValidity());
  if(bad.length){fe.textContent='Revisa tu nombre, WhatsApp y correo para poder contactarte.';fe.hidden=false;bad[0].focus();return}
  fe.hidden=true;const d={};new FormData(f).forEach((v,k)=>d[k]=v);d._subject='Diagnóstico web — Osvaldo Hernández / cuando quieras';d.pagina=location.pathname;
  const lb=fb.textContent;fb.disabled=true;fb.textContent='Enviando…';
- fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
+ enviar(d)
  .then(r=>{if(!r.ok)throw 0;const n=(d.nombre||'').trim().split(' ')[0];$('#fdT').textContent='¡Listo'+(n?', '+n:'')+'!';f.hidden=true;$('#fdone').hidden=false;
   track('generate_lead','Lead',{form:'contacto',necesidad:d.necesidad,pagina:location.pathname})})
  .catch(()=>{fe.textContent='No pude enviar el formulario. Escríbeme por WhatsApp al +56 9 5117 9298 o a osvaldo.hernandez.o@gmail.com.';fe.hidden=false;fb.disabled=false;fb.textContent=lb})});

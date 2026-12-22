@@ -20,8 +20,8 @@ Sitio estático (HTML + CSS + JS, sin build). Se despliega en Vercel con `cleanU
 
 ## Formulario de inscripción
 - Está en el hero de cada landing (curso fijo), al final del home (con selector de curso) y en /inscripcion.
-- Usa FormSubmit y llega a osvaldo.hernandez.o@gmail.com. El asunto dice si es "Inscripción" o "Lista de espera" y el curso.
-- El primer envío desde el sitio publicado manda un correo de activación: hay que confirmarlo una vez.
+- Usa Web3Forms y llega a osvaldo.hernandez.o@gmail.com. El asunto dice si es "Inscripción" o "Lista de espera" y el curso.
+- La clave de Web3Forms es pública y va en `main.js`, `pro.js`, `index.html` y `competencia.html`. Plan gratis: 250 envíos al mes entre todos los formularios.
 - `?curso=` preselecciona el curso (meta-ads, estrategia-de-contenidos, google-analytics, google-tag-manager).
 
 ## Abrir inscripciones de un curso nuevo
@@ -33,14 +33,14 @@ En `main.js` cambia `open: false` a `open: true` en ese curso, y actualiza su la
 
 ## Servicios de marketing
 - Página `servicios-marketing.html` con estilos propios en `svc.css`.
-- Su formulario (`form.js-svc`) usa FormSubmit, llega a osvaldo.hernandez.o@gmail.com con asunto "Servicios de marketing — cuando quieras" e incluye los servicios marcados.
+- Su formulario (`form.js-svc`) usa Web3Forms, llega a osvaldo.hernandez.o@gmail.com con asunto "Servicios de marketing — cuando quieras" e incluye los servicios marcados.
 - Evento: `generate_lead` con `form: servicios` y `servicios` (Meta Pixel: Lead).
 
 
 ## Home y Academia (diseño 2026)
 - `index.html` y `academia.html` usan `pro.css` y `pro.js` (el resto de las páginas sigue con `styles.css` y `main.js`).
 - Tema claro por defecto; el botón de sol/luna activa el modo oscuro y lo recuerda en `localStorage` (`cq-theme`).
-- Formularios (`form.js-pro`) por FormSubmit a osvaldo.hernandez.o@gmail.com. Home: asunto "Contacto web"; Academia: "Inscripción" o "Lista de espera" + curso. `?curso=` preselecciona el curso en /academia.
+- Formularios (`form.js-pro`) por Web3Forms a osvaldo.hernandez.o@gmail.com. Home: asunto "Contacto web"; Academia: "Inscripción" o "Lista de espera" + curso. `?curso=` preselecciona el curso en /academia.
 - Eventos: `whatsapp_click`, `instagram_click`, `click_curso`, `click_herramienta`, `cambio_tema`, `generate_lead` (`form: contacto | academia`). Meta Pixel: Contact y Lead.
 - Herramientas: "Quiero ver Monitor" → ejemplo-ecosistema.vercel.app, "Quiero ver Radar" → radarejemplo.vercel.app, "Quiero ver SocialBrief" → WhatsApp.
 - Las cifras de Monitor, Radar y presupuesto son de ejemplo (rotulado en la página).
@@ -48,7 +48,7 @@ En `main.js` cambia `open: false` a `open: true` en ese curso, y actualiza su la
 
 ## Landing /competencia
 - Página independiente: estilos y código dentro de `competencia.html`. Orden: pregunta, ejemplo (radarejemplo.vercel.app), precio con formulario y detalle.
-- Formulario por FormSubmit a osvaldo.hernandez.o@gmail.com, asunto "Nuevo informe de competencia: [marca]". Incluye los UTM.
+- Formulario por Web3Forms a osvaldo.hernandez.o@gmail.com, asunto "Nuevo informe de competencia: [marca]". Incluye los UTM.
 - `utm_content=aviso-1`, `2`, `4`, `5`, `6` o `7` cambia el titular y el color del inicio para calzar con cada aviso. Ejemplo: `/competencia?utm_source=meta&utm_medium=paid&utm_campaign=informe_competencia&utm_content=aviso-1`
 - Los eventos van directo a GA4 (G-FHV4Q61F4X): no crear en GTM otra etiqueta GA4 para los mismos eventos en esta página, se duplicarían.
 

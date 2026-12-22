@@ -5,6 +5,15 @@
   var root = document.documentElement;
 
   /* ---------- Medición: GTM (dataLayer) + Meta Pixel ---------- */
+  function enviar(d) { // Web3Forms: envía los datos al correo de Osvaldo. La clave es pública.
+    var x = { access_key: '0cf197fc-e424-4ac2-9e50-ebeda0924fb4', from_name: 'cuando quieras' }, k;
+    for (k in d) if (['_template', '_captcha', '_honey', '_subject'].indexOf(k) < 0) x[k] = d[k];
+    x.subject = d._subject || 'Contacto web: cuando quieras';
+    if (d.email || d.correo) x.replyto = d.email || d.correo;
+    if (d._honey) x.botcheck = true;
+    return fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(x) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') throw new Error('send'); return r; }); });
+  }
   function track(gaEvent, fbEvent, params) {
     try { window.dataLayer = window.dataLayer || []; window.dataLayer.push(Object.assign({ event: gaEvent }, params || {})); } catch (e) {}
     try { if (window.fbq && fbEvent) window.fbq('track', fbEvent, params || {}); } catch (e) {}
@@ -227,7 +236,7 @@
   });
   if (tabs.length) show('monitor');
 
-  /* ---------- Formularios (FormSubmit) ---------- */
+  /* ---------- Formularios (Web3Forms) ---------- */
   var COURSES = {
     'ads': { title: 'Curso de Meta Ads', open: true },
     'estrategia-de-contenidos': { title: 'Estrategia de contenido', open: false },
@@ -260,11 +269,7 @@
       data.pagina = location.pathname;
       var label = btn.textContent;
       btn.disabled = true; btn.textContent = 'Enviando…';
-      fetch(form.getAttribute('action').replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(data)
-      }).then(function (r) {
+      enviar(data).then(function (r) {
         if (!r.ok) throw new Error('send');
         var done = form.parentNode.querySelector('.done');
         var first = (data.nombre || '').trim().split(' ')[0];
