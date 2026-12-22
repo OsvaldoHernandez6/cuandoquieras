@@ -13,6 +13,7 @@ Sitio estático (HTML + CSS + JS, sin build). Se despliega en Vercel con `cleanU
 | `google-tag-manager.html` | cuandoquieras.cl/google-tag-manager |
 | `inscripcion.html` | cuandoquieras.cl/inscripcion?curso=meta-ads |
 | `servicios-marketing.html` | cuandoquieras.cl/servicios-marketing (link "Servicios" en el menú del home) |
+| `competencia.html` | cuandoquieras.cl/competencia (landing del informe de competencia, $65.000; imágenes y fuente en `competencia-img/`) |
 | `privacidad.html` | cuandoquieras.cl/privacidad (link para formularios de Meta) |
 
 `styles.css` tiene todo el diseño y `main.js` la medición, las animaciones y el formulario.
@@ -43,3 +44,18 @@ En `main.js` cambia `open: false` a `open: true` en ese curso, y actualiza su la
 - Eventos: `whatsapp_click`, `instagram_click`, `click_curso`, `click_herramienta`, `cambio_tema`, `generate_lead` (`form: contacto | academia`). Meta Pixel: Contact y Lead.
 - Herramientas: "Quiero ver Monitor" → ejemplo-ecosistema.vercel.app, "Quiero ver Radar" → radarejemplo.vercel.app, "Quiero ver SocialBrief" → WhatsApp.
 - Las cifras de Monitor, Radar y presupuesto son de ejemplo (rotulado en la página).
+
+
+## Landing /competencia
+- Página independiente: estilos y código dentro de `competencia.html`. Orden: pregunta, ejemplo (radarejemplo.vercel.app), precio con formulario y detalle.
+- Formulario por FormSubmit a osvaldo.hernandez.o@gmail.com, asunto "Nuevo informe de competencia: [marca]". Incluye los UTM.
+- `utm_content=aviso-1`, `2`, `4`, `5`, `6` o `7` cambia el titular y el color del inicio para calzar con cada aviso. Ejemplo: `/competencia?utm_source=meta&utm_medium=paid&utm_campaign=informe_competencia&utm_content=aviso-1`
+- Los eventos van directo a GA4 (G-FHV4Q61F4X): no crear en GTM otra etiqueta GA4 para los mismos eventos en esta página, se duplicarían.
+
+| Acción | GA4 | Meta |
+|---|---|---|
+| Ve la oferta | `view_item` | ViewContent |
+| Abre el informe de ejemplo | `ver_ejemplo` | VerEjemplo |
+| Empieza el formulario | `form_inicio` | InicioFormulario |
+| Envía el formulario | `generate_lead` (65000 CLP) | Lead (65000 CLP) |
+| Clic en WhatsApp | `whatsapp_click` | Contact |
