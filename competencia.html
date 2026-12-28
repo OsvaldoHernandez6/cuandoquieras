@@ -126,7 +126,7 @@ details p{padding:0 40px 22px 0;color:var(--m)}
 .end{background:var(--g);padding:96px 0;text-align:center}.end p{text-wrap:balance;font-size:21px;margin:20px auto 32px;max-width:26em;line-height:1.4}
 footer{background:var(--k);color:#fff;padding:36px 0;font-size:15px;--dot:var(--g)}
 footer .w{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}footer .logo{margin-right:auto}footer a:not(.logo){padding:8px 0}
-.bar{display:none}
+.bar{display:flex;position:fixed;z-index:9;left:0;right:0;bottom:0;align-items:center;justify-content:center;gap:36px;background:var(--k);color:#fff;padding:10px 28px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}.bar.on{transform:none;visibility:visible}.bar p{display:flex;align-items:baseline;gap:14px}.bar strong{font-size:28px;letter-spacing:-.04em;font-weight:600}.bar .btn{min-height:50px;padding:10px 24px;font-size:18px}footer{padding-bottom:110px!important}
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}.js .rv.in{opacity:1;transform:none}
 
 /* ejemplo */
@@ -142,27 +142,44 @@ footer .w{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}footer .l
 .price .who{margin-top:0;grid-column:1/-1}
 .see i{animation-name:nudy}@keyframes nud{50%{transform:translateX(7px)}}@keyframes nudy{50%{transform:translateY(5px)}}
 .see{display:inline-block;font-size:18px;text-underline-offset:5px;padding:6px 0}
-.win{position:relative;display:block;text-decoration:none}
-.fr{display:block;background:var(--p);border:3px solid var(--k);border-radius:22px;overflow:hidden}
-.fr>span:first-child{display:flex;gap:8px;padding:14px 16px;border-bottom:3px solid var(--k);background:#fff}.fr>span:first-child b{width:13px;height:13px;border-radius:50%}
-.vp{display:block;aspect-ratio:900/640;overflow:hidden}.vp img{display:block;width:100%;height:auto}
-.js .in .vp img{animation:pan 26s 1.2s cubic-bezier(.45,0,.55,1) infinite alternate}
-@keyframes pan{0%,8%{transform:none}30%,38%{transform:translateY(-24%)}62%,70%{transform:translateY(-52%)}92%,100%{transform:translateY(-82%)}}
-.stk{position:absolute;left:-30px;bottom:-34px;width:138px;height:138px;border-radius:50%;background:var(--bb,var(--k));color:var(--bt,#fff);display:grid;place-items:center;text-align:center;font-weight:700;font-size:21px;line-height:1.05;letter-spacing:-.03em;transition:transform .2s}
-.win:hover .stk{transform:scale(1.07)}
-.stk::before,.stk::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--bb,var(--k));animation:ring 2.4s ease-out infinite}.stk::after{animation-delay:1.2s}
 @keyframes ring{from{transform:scale(1);opacity:1}to{transform:scale(1.6);opacity:0}}
-/* visor del ejemplo, dentro de la landing */
-.visor{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--k);color:#fff}
-.visor[open]{display:flex;flex-direction:column;animation:fad .25s}.visor::backdrop{background:var(--k)}
-html.vis{overflow:hidden}
-.vt{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 20px;padding-top:calc(6px + env(safe-area-inset-top));font-size:15px}
-.visor em{font-style:normal}.vt button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px 0 0;border:0;background:none;color:#fff;font:500 17px 'Space Grotesk',sans-serif;letter-spacing:-.02em;cursor:pointer}.vt span{color:#C9C9CE}
-.vm{flex:1;position:relative;background:var(--p);color:var(--k);display:grid;place-items:center}.vm iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vb{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
-.vb p{line-height:1.25;font-size:19px;letter-spacing:-.025em}.vb small{display:block;font-size:15px;letter-spacing:-.01em;color:#C9C9CE;margin-top:2px}
-.vb .btn{flex:none;min-height:52px;padding:12px 24px;font-size:18px;animation:late 1.2s 15s ease-in-out 3}@keyframes late{50%{box-shadow:0 0 0 9px rgba(0,224,122,.35)}}
+/* informe dentro de la página */
+.hp2{margin-top:18px;font-size:16px}
+.hoja{background:#fff;color:var(--k);border-radius:24px;padding:26px 28px 24px;max-width:460px;margin-left:auto}
+.hw .ex{max-width:460px;margin-left:auto}
+.ht{display:flex;justify-content:space-between;gap:12px;font-size:17px;letter-spacing:-.02em;padding-bottom:14px;border-bottom:1.5px solid var(--k)}.ht b{font-weight:700}.ht span{color:var(--m)}
+.hs{position:relative;width:200px;margin:22px auto 16px}.hs svg{display:block;width:100%}.hs p{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:16px;line-height:1.2}.hs b{font-size:68px;line-height:.9;letter-spacing:-.05em;font-weight:600}
+.hoja li{display:flex;justify-content:space-between;padding:10px 0;border-top:1.5px solid #DCDCD6;font-size:18px;letter-spacing:-.02em}.hoja li b{font-weight:700}.hoja .mal{color:#B32005}
+.hn{background:var(--k);color:#fff;border-radius:14px;padding:14px 18px;margin-top:10px;font-size:18px;line-height:1.3;letter-spacing:-.02em}.hn b{display:block;font-size:14px;font-weight:500;color:#C9C9CE;letter-spacing:0}
+.inf .lead{max-width:30em}
+.gp{margin-top:64px;padding-bottom:14px;border-bottom:1.5px solid var(--k);font-size:22px}
+.q{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center;border-radius:24px;padding:44px;margin-top:20px}
+.q .tx h3{font-size:clamp(28px,3vw,40px);line-height:1.08;text-wrap:balance}
+.q dl{margin-top:26px;display:grid;gap:16px}.q dt{font-size:15px;opacity:.78}.q dd{font-size:19px;line-height:1.35;letter-spacing:-.02em}.q dl div:last-child dd{font-weight:700}
+.osc{color:#fff}.q h4{margin:0 0 14px;font-size:16px;font-weight:500;letter-spacing:-.01em}
+.ba li{display:grid;grid-template-columns:minmax(92px,.62fr) 1fr 58px;align-items:center;gap:12px;min-height:38px;font-size:17px;letter-spacing:-.02em;line-height:1.15}
+.ba i{height:20px;border-radius:6px;width:var(--v);background:currentColor;opacity:.26;transform-origin:left}.ba .me i{opacity:1}.ba .me{font-weight:700}.ba b{text-align:right;font-weight:inherit;font-variant-numeric:tabular-nums}
+.nota{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}.nota>p{display:grid;justify-items:center}.nota>p b{font-size:112px;line-height:.9;letter-spacing:-.06em;font-weight:600;font-variant-numeric:tabular-nums}
+.pt li{grid-template-columns:minmax(110px,1fr) 1.1fr 48px}.pt i{opacity:1;background:#B9B9B3}.pt .ok i{background:var(--g)}.pt .no i{background:var(--c)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:32px}.dos .ba li{grid-template-columns:72px 1fr 54px;gap:8px;font-size:16px}
+.cir{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:end;text-align:center}.cir p{position:relative;display:grid;justify-items:center;gap:12px}.cir i{width:var(--d);aspect-ratio:1;border-radius:50%;border:2.5px solid #fff}.cir .me i{background:var(--g);border-color:var(--g)}
+.cir b{font-size:clamp(26px,3vw,40px);letter-spacing:-.04em;font-weight:600;line-height:1}.cir span{font-size:16px;line-height:1.25}
+.an li{display:grid;grid-template-columns:62px 1fr;gap:16px;align-items:center;padding:11px 0;border-top:1.5px solid #DCDCD6}.an li:first-child{border-top:0}.an li>b{font-size:40px;letter-spacing:-.05em;font-weight:500;line-height:1}.an .me>b{color:var(--k);font-weight:700}
+.an span{font-size:16px}.an .me span{font-weight:700}.an p{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.an em{font-style:normal;font-size:15px;line-height:1.2;padding:5px 11px;border:1.5px solid #B9B9B3;border-radius:999px}.an .me em{background:var(--g);border-color:var(--g)}
+.pz li+li{margin-top:26px}.pz h4{margin-bottom:6px}.pz div{position:relative;height:76px;margin:0 26px}.pz div::before{content:"";position:absolute;left:-26px;right:-26px;top:21px;height:2px;background:var(--k)}
+.pz p{position:absolute;top:0;transform:translateX(-50%);display:grid;justify-items:center;gap:5px;font-size:15px}.pz i{font-style:normal;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--c);border:2px solid var(--k);font-size:16px}.pz .me i{background:var(--k);color:#fff}.pz b{font-weight:500}.pz .me b{font-weight:700}
+.te li{display:grid;grid-template-columns:minmax(120px,1fr) auto 96px;gap:14px;align-items:center;min-height:40px;font-size:17px;letter-spacing:-.02em;line-height:1.15}.te p{display:flex;gap:7px}.te i{width:20px;height:20px;border-radius:50%;border:2px solid var(--k)}.te .on{background:var(--k)}
+.te .me{font-weight:700}.te b{justify-self:end;background:var(--g);border-radius:999px;padding:5px 11px;font-size:14px;white-space:nowrap}
+.pr2{margin:0;padding:0;list-style:none;counter-reset:p}.pr2 li{counter-increment:p;position:relative;padding:14px 0 14px 60px;border-top:1.5px solid var(--k)}.pr2 li:first-child{border-top:0}.pr2 li::before{content:counter(p);position:absolute;left:0;top:14px;width:40px;height:40px;border-radius:50%;background:var(--k);color:#fff;display:grid;place-items:center;font-size:18px}.pr2 b{display:block;font-size:20px;letter-spacing:-.025em;line-height:1.2}.pr2 span{font-size:16px;line-height:1.35}
+.rub{padding-top:0}.chs{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.chs button{min-height:46px;padding:0 20px;border:1.5px solid var(--k);border-radius:999px;background:none;color:var(--k);font:500 17px 'Space Grotesk',sans-serif;letter-spacing:-.02em;cursor:pointer}.chs [aria-pressed=true]{background:var(--k);color:#fff}
+.rq{margin:26px 0 32px;border-top:1.5px solid var(--k)}.rq li{padding:18px 0;border-bottom:1.5px solid var(--k);font-size:clamp(21px,2.3vw,28px);letter-spacing:-.03em;line-height:1.2}
 /* animaciones, como en los avisos */
+.js .hoja li,.js .hn{animation:rise .6s calc(1.3s + var(--n,3)*.14s) both}.js .tk{animation:tk .3s calc(.5s + var(--n)*.045s) both}@keyframes tk{from{stroke:#DCDCD6}}
+.js .ba i{transform:scaleX(0)}.js .in .ba i{transform:none;transition:transform .8s calc(.25s + var(--n)*.08s) cubic-bezier(.2,.8,.2,1)}
+.js .cir i,.js .pz p,.js .te .on{opacity:0}.js .in .cir i{animation:popo .6s .3s both}.js .in .cir .me i{animation-delay:.65s}.js .in .pz p{animation:fad .5s calc(.3s + var(--n)*.2s) both}.js .in .te .on{animation:popo .4s calc(.2s + var(--n)*.09s) both}
+@keyframes popo{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.js .an li,.js .pr2 li{opacity:0}.js .in .an li,.js .in .pr2 li{animation:sli .55s calc(.2s + var(--n)*.12s) cubic-bezier(.16,1,.3,1) both}
+.js .rq.cam li{animation:sli .45s cubic-bezier(.16,1,.3,1) both}
 .wd{display:inline-block}
 .js h1 .wd,.js h1 mark{animation:rise .7s calc(.15s + var(--i)*.07s) cubic-bezier(.16,1,.3,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(.55em)}to{opacity:1;transform:none}}
@@ -191,17 +208,17 @@ html.vis{overflow:hidden}
 .js .can li{opacity:0}.js .in .can li{animation:sli .6s calc(.8s + var(--n)*.12s) cubic-bezier(.16,1,.3,1) both}
 .js .rev .logo span{clip-path:inset(0 100% 0 0)}.js .rev.in .logo span{display:inline-block;animation:rev .8s .1s cubic-bezier(.65,0,.35,1) both}.js .rev .logo b{opacity:0}.js .rev.in .logo b{opacity:1;animation:hop .9s .1s both}
 @media(max-width:900px){
- .hero .btn{width:100%;padding:16px 18px;font-size:20px;min-height:62px}.acts{margin-top:22px;gap:10px;flex-direction:column}.hw{margin-top:30px}.hw .ex{text-align:left}.stk{left:auto;right:-10px;bottom:-34px;width:108px;height:108px;font-size:17px}.vp{aspect-ratio:900/760}.pg{grid-template-columns:1fr;gap:32px}.price{padding:60px 0}
+ .q{grid-template-columns:1fr;gap:28px;padding:28px 22px}.gp{margin-top:44px}.hoja,.hw .ex{max-width:none}.hp2{text-align:center;margin-top:12px;font-size:15px}.ba li{min-height:46px}.pt li{grid-template-columns:122px 1fr 44px}.nota{grid-template-columns:1fr;gap:16px}.nota>p{display:flex;align-items:baseline;gap:10px}.nota>p b{font-size:84px}.dos{grid-template-columns:1fr;gap:26px}.te li{grid-template-columns:1fr auto;padding:4px 0}.te b{grid-column:1/-1;justify-self:start;margin-bottom:6px}.te i{width:18px;height:18px}.an li{grid-template-columns:52px 1fr;gap:12px}.rub .btn{width:100%}
+ .hero .btn{width:100%;padding:16px 18px;font-size:20px;min-height:62px}.acts{margin-top:22px;gap:10px;flex-direction:column}.hw{margin-top:30px}.hw .ex{text-align:left}.pg{grid-template-columns:1fr;gap:32px}.price{padding:60px 0}
  .hero{padding:18px 0 48px}.hg{grid-template-columns:1fr;margin-top:18px}
  .hg{gap:0}.sub{margin-top:14px;font-size:18px}.keys{margin-top:24px;grid-template-columns:auto auto auto;justify-content:space-between}.keys div{padding:12px 6px 0 0}.keys dd{font-size:24px}.keys dt{font-size:14px;max-width:8em}.cond dd{font-size:32px}
  .card{padding:20px 22px}label{margin-top:12px}input{height:50px}.pr{padding-bottom:14px}.card .btn{margin-top:18px}.sec{padding:72px 0}.pan,.fg,.faq{grid-template-columns:1fr}.fg,.faq{gap:40px}.pan{gap:16px;margin-top:36px}.pan article{min-height:0;padding:28px 24px}
  .cond{grid-template-columns:1fr 1fr;margin-top:36px}.cond div:nth-child(n+3){border-top:1.5px solid var(--k);margin-top:24px}
  .faq{padding-bottom:72px}.end{padding:72px 0}footer{padding-bottom:110px}
- .bar{display:flex;position:fixed;z-index:9;left:0;right:0;bottom:0;align-items:center;justify-content:space-between;gap:14px;background:#fff;border-top:1.5px solid var(--k);padding:10px 20px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}
- .bar.on{transform:none;visibility:visible}.bar strong{font-size:26px;letter-spacing:-.04em;font-weight:600}.bar .btn{min-height:50px;padding:10px 20px;font-size:17px}
+ .bar{justify-content:space-between;gap:12px;padding-left:20px;padding-right:20px}.bar p span{display:none}.bar .btn{font-size:17px;padding:10px 20px}
 }
-@media(max-width:400px){.w{padding:0 20px}.pr strong{font-size:42px}h1{font-size:38px}}@media(max-width:460px){.vb{gap:10px;padding-left:16px;padding-right:16px}.vb p{font-size:16px}.vb small{font-size:14px}.vb .btn{font-size:16px;padding:12px 16px}.sitio{font-size:14px;padding:0 13px}.top .logo{font-size:21px}}@media(max-width:374px){.vb em{display:none}.vt{font-size:14px}.vt button{font-size:16px}.vt em{white-space:nowrap}.sitio span{display:none}}@media(max-width:345px){.top .logo{font-size:19px}.sitio{font-size:13px;padding:0 10px}.pr strong{font-size:32px}.pr p{font-size:17px}h1{font-size:33px!important}.keys dd{font-size:21px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}.js .tl i,.js .ch li,.js .nm svg,.js .gr li>span,.js .gr b,.js .dots li,.js .tl li::after{transform:none!important}.js .tl li>span,.js .can li,.js .rev .logo b{opacity:1!important}.js .ch li>span,.js .rev .logo span,.js mark[data-t]::after{clip-path:none!important}.js .ch u{display:none!important}}
+@media(max-width:400px){.w{padding:0 20px}.pr strong{font-size:42px}h1{font-size:38px}}@media(max-width:460px){.sitio{font-size:14px;padding:0 13px}.top .logo{font-size:21px}}@media(max-width:374px){.sitio span{display:none}}@media(max-width:345px){.top .logo{font-size:19px}.sitio{font-size:13px;padding:0 10px}.pr strong{font-size:32px}.pr p{font-size:17px}h1{font-size:33px!important}.keys dd{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}.js .ba i,.js .tl i,.js .ch li,.js .nm svg,.js .gr li>span,.js .gr b,.js .dots li,.js .tl li::after{transform:none!important}.js .cir i,.js .pz p,.js .te .on,.js .an li,.js .pr2 li,.js .tl li>span,.js .can li,.js .rev .logo b{opacity:1!important}.js .ch li>span,.js .rev .logo span,.js mark[data-t]::after{clip-path:none!important}.js .ch u{display:none!important}}
 </style>
 </head>
 <body>
@@ -236,18 +253,73 @@ html.vis{overflow:hidden}
     </script>
     <p class="sub">Levantamos hasta cinco competencias de tu marca y te entregamos un informe claro: qué hacen, qué dicen y dónde está tu oportunidad.</p>
     <div class="acts">
-     <a class="btn" href="https://radarejemplo.vercel.app/" target="_blank" rel="noopener" data-demo="boton">Ver informe de ejemplo<i aria-hidden="true">→</i></a>
-     <a class="see" href="#precio" data-cta="hero_precio">Ir al precio<i aria-hidden="true">↓</i></a>
+     <a class="btn" href="#comprar" data-cta="hero_comprar">Quiero mi informe</a>
+     <a class="see" href="#informe" data-cta="hero_informe">Ver qué responde<i aria-hidden="true">↓</i></a>
     </div>
+    <p class="hp2">$65.000 · Hasta 5 competencias · Listo en 3 días</p>
    </div>
    <div class="hw">
-  <a class="win rv" id="ejemplo" href="https://radarejemplo.vercel.app/" target="_blank" rel="noopener" data-demo="imagen" aria-label="Abrir el informe de ejemplo">
-   <span class="fr"><span aria-hidden="true"><b style="background:var(--c)"></b><b style="background:var(--y)"></b><b style="background:var(--g)"></b></span><span class="vp"><img src="/competencia-img/informe-ejemplo.webp" alt="Informe de ejemplo con comparación de cinco marcas" width="900" height="3979"></span></span>
-   <span class="stk" aria-hidden="true">Ábrelo<br>aquí</span>
-  </a>
-    <p class="ex">Ejemplo con marcas y datos ficticios</p>
+    <div class="hoja" role="img" aria-label="Resumen de un informe de ejemplo: 54 de 100, primera en publicaciones, cuarta en interacción, segunda en anuncios">
+     <div class="ht"><b>Informe de competencia</b><span>Ejemplo</span></div>
+     <div class="hs"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 3v22" transform="rotate(4.5 100 100)" stroke-width="8" stroke="#00C96D" class="tk" style="--n:0"/><path d="M100 3v22" transform="rotate(13.5 100 100)" stroke-width="8" stroke="#00C96D" class="tk" style="--n:1"/><path d="M100 3v22" transform="rotate(22.5 100 100)" stroke-width="8" stroke="#00C96D" class="tk" style="--n:2"/><path d="M100 3v22" transform="rotate(31.5 100 100)" stroke-width="8" stroke="#00C96D" class="tk" style="--n:3"/><path d="M100 3v22" transform="rotate(40.5 100 100)" stroke-width="8" stroke="#00C96D" class="tk" style="--n:4"/><path d="M100 3v22" transform="rotate(49.5 100 100)" stroke-width="8" stroke="#00C96D" class="tk" style="--n:5"/><path d="M100 3v22" transform="rotate(58.5 100 100)" stroke-width="8" stroke="#00C96D" class="tk" style="--n:6"/><path d="M100 3v22" transform="rotate(67.5 100 100)" stroke-width="8" stroke="#00C96D" class="tk" style="--n:7"/><path d="M100 3v22" transform="rotate(76.5 100 100)" stroke-width="8" stroke="#00C96D" class="tk" style="--n:8"/><path d="M100 3v22" transform="rotate(85.5 100 100)" stroke-width="8" stroke="#00C96D" class="tk" style="--n:9"/><path d="M100 3v22" transform="rotate(94.5 100 100)" stroke-width="8" stroke="#00C96D" class="tk" style="--n:10"/><path d="M100 3v22" transform="rotate(103.5 100 100)" stroke-width="8" stroke="#00C96D" class="tk" style="--n:11"/><path d="M100 3v22" transform="rotate(112.5 100 100)" stroke-width="8" stroke="#00C96D" class="tk" style="--n:12"/><path d="M100 3v22" transform="rotate(121.5 100 100)" stroke-width="8" stroke="#00C96D" class="tk" style="--n:13"/><path d="M100 3v22" transform="rotate(130.5 100 100)" stroke-width="8" stroke="#00C96D" class="tk" style="--n:14"/><path d="M100 3v22" transform="rotate(139.5 100 100)" stroke-width="8" stroke="#00C96D" class="tk" style="--n:15"/><path d="M100 3v22" transform="rotate(148.5 100 100)" stroke-width="8" stroke="#00C96D" class="tk" style="--n:16"/><path d="M100 3v22" transform="rotate(157.5 100 100)" stroke-width="8" stroke="#00C96D" class="tk" style="--n:17"/><path d="M100 3v22" transform="rotate(166.5 100 100)" stroke-width="8" stroke="#00C96D" class="tk" style="--n:18"/><path d="M100 3v22" transform="rotate(175.5 100 100)" stroke-width="8" stroke="#00C96D" class="tk" style="--n:19"/><path d="M100 3v22" transform="rotate(184.5 100 100)" stroke-width="8" stroke="#00C96D" class="tk" style="--n:20"/><path d="M100 3v22" transform="rotate(193.5 100 100)" stroke-width="8" stroke="#00C96D" class="tk" style="--n:21"/><path d="M100 3v22" transform="rotate(202.5 100 100)" stroke-width="8" stroke="#DCDCD6"/><path d="M100 3v22" transform="rotate(211.5 100 100)" stroke-width="8" stroke="#DCDCD6"/><path d="M100 3v22" transform="rotate(220.5 100 100)" stroke-width="8" stroke="#DCDCD6"/><path d="M100 3v22" transform="rotate(229.5 100 100)" stroke-width="8" stroke="#DCDCD6"/><path d="M100 3v22" transform="rotate(238.5 100 100)" stroke-width="8" stroke="#DCDCD6"/><path d="M100 3v22" transform="rotate(247.5 100 100)" stroke-width="8" stroke="#DCDCD6"/><path d="M100 3v22" transform="rotate(256.5 100 100)" stroke-width="8" stroke="#DCDCD6"/><path d="M100 3v22" transform="rotate(265.5 100 100)" stroke-width="8" stroke="#DCDCD6"/><path d="M100 3v22" transform="rotate(274.5 100 100)" stroke-width="8" stroke="#DCDCD6"/><path d="M100 3v22" transform="rotate(283.5 100 100)" stroke-width="8" stroke="#DCDCD6"/><path d="M100 3v22" transform="rotate(292.5 100 100)" stroke-width="8" stroke="#DCDCD6"/><path d="M100 3v22" transform="rotate(301.5 100 100)" stroke-width="8" stroke="#DCDCD6"/><path d="M100 3v22" transform="rotate(310.5 100 100)" stroke-width="8" stroke="#DCDCD6"/><path d="M100 3v22" transform="rotate(319.5 100 100)" stroke-width="8" stroke="#DCDCD6"/><path d="M100 3v22" transform="rotate(328.5 100 100)" stroke-width="8" stroke="#DCDCD6"/><path d="M100 3v22" transform="rotate(337.5 100 100)" stroke-width="8" stroke="#DCDCD6"/><path d="M100 3v22" transform="rotate(346.5 100 100)" stroke-width="8" stroke="#DCDCD6"/><path d="M100 3v22" transform="rotate(355.5 100 100)" stroke-width="8" stroke="#DCDCD6"/></svg><p><b>54</b>de 100</p></div>
+     <ul><li style="--n:0"><span>Publicaciones</span><b>1.ª de 5</b></li><li style="--n:1"><span>Anuncios activos</span><b>2.ª de 5</b></li><li style="--n:2"><span>Interacción</span><b class="mal">4.ª de 5</b></li></ul>
+     <p class="hn"><b>Tu próximo paso</b>Menos promociones, más creadores.</p>
+    </div>
+    <p class="ex">Marcas y datos ficticios</p>
    </div>
   </div>
+ </div>
+</section>
+
+<section class="sec inf" id="informe">
+ <div class="w">
+  <h2 class="rv">Ocho preguntas que tu informe <mark data-t="responde">responde</mark></h2>
+  <p class="lead rv">Míralas con un ejemplo: una cafetería frente a cuatro competidores. Marcas y datos ficticios.</p>
+  <h3 class="gp rv">Dónde estás parado</h3>
+  <article class="q rv" data-g="estado" style="background:#fff">
+   <div class="tx"><h3>¿Cómo está mi marca frente a la competencia?</h3><dl><div><dt>Qué ves</dt><dd>Mucha constancia, poca respuesta. Publica más que nadie, pero llega a poca gente.</dd></div><div><dt>Qué decides</dt><dd>Refuerzas lo que está bajo y dejas de gastar energía en lo que ya funciona.</dd></div></dl></div>
+   <div class="gx"><div class="nota"><p><b data-n="54" data-p="" data-s="">54</b><span>de 100</span></p><ul class="ba pt"><li class="ok" style="--n:0;--v:100%"><span>Frecuencia</span><i></i><b>15/15</b></li><li class="ok" style="--n:1;--v:80%"><span>Uso de reels</span><i></i><b>8/10</b></li><li class="" style="--n:2;--v:60%"><span>Calidad de anuncios</span><i></i><b>9/15</b></li><li class="" style="--n:3;--v:60%"><span>Contenido y tono</span><i></i><b>3/5</b></li><li class="" style="--n:4;--v:47%"><span>Interacción</span><i></i><b>7/15</b></li><li class="no" style="--n:5;--v:35%"><span>Alcance en Instagram</span><i></i><b>7/20</b></li><li class="no" style="--n:6;--v:30%"><span>Alcance en Facebook</span><i></i><b>3/10</b></li><li class="no" style="--n:7;--v:20%"><span>Colaboraciones</span><i></i><b>2/10</b></li></ul></div></div>
+  </article>
+  <article class="q rv" data-g="respuesta" style="background:var(--g)">
+   <div class="tx"><h3>¿Publicar más me está sirviendo?</h3><dl><div><dt>Qué ves</dt><dd>Tu marca es la 1.ª en publicar y la 4.ª en interacción.</dd></div><div><dt>Qué decides</dt><dd>Cambias qué publicas, no cuánto.</dd></div></dl></div>
+   <div class="gx"><div class="dos"><div><h4>Publicaciones por semana</h4><ul class="ba"><li class=me style="--n:0;--v:100.0%"><span>Tu marca</span><i></i><b>5,4</b></li><li style="--n:1;--v:75.9%"><span>Marca D</span><i></i><b>4,1</b></li><li style="--n:2;--v:57.4%"><span>Marca B</span><i></i><b>3,1</b></li><li style="--n:3;--v:48.1%"><span>Marca A</span><i></i><b>2,6</b></li><li style="--n:4;--v:29.6%"><span>Marca C</span><i></i><b>1,6</b></li></ul></div><div><h4>Interacción por publicación</h4><ul class="ba"><li style="--n:0;--v:100.0%"><span>Marca D</span><i></i><b>1,05%</b></li><li style="--n:1;--v:43.4%"><span>Marca A</span><i></i><b>0,46%</b></li><li style="--n:2;--v:40.8%"><span>Marca B</span><i></i><b>0,43%</b></li><li class=me style="--n:3;--v:38.2%"><span>Tu marca</span><i></i><b>0,40%</b></li><li style="--n:4;--v:25.8%"><span>Marca C</span><i></i><b>0,27%</b></li></ul></div></div></div>
+  </article>
+  <h3 class="gp rv">Qué hace tu competencia</h3>
+  <article class="q rv" data-g="contenido" style="background:var(--y)">
+   <div class="tx"><h3>¿Qué contenido me funciona mejor?</h3><dl><div><dt>Qué ves</dt><dd>Enseñar algo logró más de 4 veces la respuesta de la promo 2x1.</dd></div><div><dt>Qué decides</dt><dd>Haces más de lo que la gente responde y menos de lo que ignora.</dd></div></dl></div>
+   <div class="gx"><h4>Interacciones de tus publicaciones</h4><ul class="ba"><li class=me style="--n:0;--v:100.0%"><span>Tip de barista</span><i></i><b>332</b></li><li class=me style="--n:1;--v:83.4%"><span>Origen del grano</span><i></i><b>277</b></li><li class=me style="--n:2;--v:81.9%"><span>Detrás de la barra</span><i></i><b>272</b></li><li style="--n:3;--v:53.0%"><span>Nuevo croissant</span><i></i><b>176</b></li><li style="--n:4;--v:38.6%"><span>Horario de feriado</span><i></i><b>128</b></li><li style="--n:5;--v:22.9%"><span>Promo martes 2x1</span><i></i><b>76</b></li></ul></div>
+  </article>
+  <article class="q rv osc" data-g="creadores" style="background:var(--k)">
+   <div class="tx"><h3>¿Vale la pena trabajar con creadores?</h3><dl><div><dt>Qué ves</dt><dd>A la Marca A le rinden más del doble que sus publicaciones propias.</dd></div><div><dt>Qué decides</dt><dd>Decides con un caso de tu propio rubro si invertir ahí.</dd></div></dl></div>
+   <div class="gx"><h4>Interacciones promedio de la Marca A</h4><div class="cir"><p style="--d:67.4%"><i></i><b>662</b><span>Publicación propia</span></p><p class="me" style="--d:100%"><i></i><b>1.454</b><span>Con creadores o marcas aliadas</span></p></div></div>
+  </article>
+  <article class="q rv" data-g="anuncios" style="background:#fff">
+   <div class="tx"><h3>¿Qué está anunciando mi competencia?</h3><dl><div><dt>Qué ves</dt><dd>La Marca A empuja su app y sus locales. Tú compites con promociones, igual que la Marca B.</dd></div><div><dt>Qué decides</dt><dd>Sabes contra qué mensajes compites antes de poner tu próximo peso en anuncios.</dd></div></dl></div>
+   <div class="gx"><h4>Anuncios activos y mensajes</h4><ul class="an"><li style="--n:0"><b>22</b><div><span>Marca A</span><p><em>App de fidelización</em><em>Locales nuevos</em><em>Bebida de temporada</em></p></div></li><li class=me style="--n:1"><b>14</b><div><span>Tu marca</span><p><em>Promo 2x1</em><em>Nuevo croissant</em><em>Delivery por app</em></p></div></li><li style="--n:2"><b>6</b><div><span>Marca B</span><p><em>Promo estudiantes</em><em>Pastelería nueva</em></p></div></li><li style="--n:3"><b>3</b><div><span>Marca D</span><p><em>Suscripción mensual</em><em>Origen del café</em></p></div></li><li style="--n:4"><b>0</b><div><span>Marca C</span><p><em>Sin anuncios</em></p></div></li></ul></div>
+  </article>
+  <article class="q rv" data-g="precios" style="background:var(--c)">
+   <div class="tx"><h3>¿Estoy caro o barato?</h3><dl><div><dt>Qué ves</dt><dd>En café en grano eres el más caro, y tus anuncios no explican por qué.</dd></div><div><dt>Qué decides</dt><dd>Ajustas el precio o le das una razón para pagarlo.</dd></div></dl></div>
+   <div class="gx"><ul class="pz"><li style="--n:0"><h4>Latte</h4><div><p style="left:6.2%"><i>B</i><b>$3.500</b></p><p class=me style="left:56.2%"><i>Tú</i><b>$3.900</b></p><p style="left:93.8%"><i>A</i><b>$4.200</b></p></div></li><li style="--n:1"><h4>Combo desayuno</h4><div><p style="left:5.9%"><i>B</i><b>$5.990</b></p><p class=me style="left:59.4%"><i>Tú</i><b>$6.900</b></p><p style="left:94.1%"><i>A</i><b>$7.490</b></p></div></li><li style="--n:2"><h4>Café en grano 250 g</h4><div><p style="left:8.3%"><i>A</i><b>$10.990</b></p><p style="left:50.0%"><i>D</i><b>$11.990</b></p><p class=me style="left:91.7%"><i>Tú</i><b>$12.990</b></p></div></li></ul></div>
+  </article>
+  <h3 class="gp rv">Qué te conviene hacer</h3>
+  <article class="q rv" data-g="oportunidad" style="background:var(--l)">
+   <div class="tx"><h3>¿Qué está dejando libre mi competencia?</h3><dl><div><dt>Qué ves</dt><dd>Tres de cinco marcas anuncian precio y producto nuevo. Solo una habla de origen y suscripción.</dd></div><div><dt>Qué decides</dt><dd>Eliges un mensaje propio en vez de sumarte al montón.</dd></div></dl></div>
+   <div class="gx"><h4>Cuántas marcas anuncian cada tema</h4><ul class="te"><li style="--n:0"><span>Promoción de precio</span><p aria-label="3 de 5 marcas"><i class=on></i><i class=on></i><i class=on></i><i></i><i></i></p></li><li style="--n:1"><span>Producto nuevo</span><p aria-label="3 de 5 marcas"><i class=on></i><i class=on></i><i class=on></i><i></i><i></i></p></li><li style="--n:2"><span>Fidelización</span><p aria-label="2 de 5 marcas"><i class=on></i><i class=on></i><i></i><i></i><i></i></p></li><li style="--n:3"><span>Marca emocional</span><p aria-label="2 de 5 marcas"><i class=on></i><i class=on></i><i></i><i></i><i></i></p></li><li style="--n:4"><span>Delivery por app</span><p aria-label="1 de 5 marcas"><i class=on></i><i></i><i></i><i></i><i></i></p></li><li style="--n:5"><span>Locales nuevos</span><p aria-label="1 de 5 marcas"><i class=on></i><i></i><i></i><i></i><i></i></p></li><li class=me style="--n:6"><span>Origen del café</span><p aria-label="1 de 5 marcas"><i class=on></i><i></i><i></i><i></i><i></i></p><b>Oportunidad</b></li><li class=me style="--n:7"><span>Suscripción</span><p aria-label="1 de 5 marcas"><i class=on></i><i></i><i></i><i></i><i></i></p><b>Oportunidad</b></li></ul></div>
+  </article>
+  <article class="q rv" data-g="prioridades" style="background:var(--g)">
+   <div class="tx"><h3>¿Y por dónde parto?</h3><dl><div><dt>Qué ves</dt><dd>Cinco acciones en orden, cada una con su razón en los datos.</dd></div><div><dt>Qué decides</dt><dd>Terminas de leer y ya sabes qué hacer el lunes.</dd></div></dl></div>
+   <div class="gx"><ol class="pr2"><li style="--n:0"><b>Corrige dos anuncios</b><span>Prometen un horario que el local ya no cumple.</span></li><li style="--n:1"><b>Suma creadores por comuna</b><span>A la Marca A le rinden más del doble.</span></li><li style="--n:2"><b>Baja las promociones al 30%</b><span>Hoy son tu contenido con menos respuesta.</span></li><li style="--n:3"><b>Anuncia el origen de tu café</b><span>Justifica tu precio, y casi nadie lo dice.</span></li><li style="--n:4"><b>Prueba una suscripción mensual</b><span>Solo una marca chica la ofrece.</span></li></ol></div>
+  </article>
+ </div>
+</section>
+
+<section class="sec rub">
+ <div class="w">
+  <h2 class="rv">¿Y en tu rubro?</h2>
+  <p class="lead rv">Elige el tuyo y mira qué podrías preguntarle a tu informe.</p>
+  <div class="chs rv" role="group" aria-label="Rubros"><button type="button" aria-pressed="true" data-r="0">Moda</button><button type="button" aria-pressed="false" data-r="1">Mascotas</button><button type="button" aria-pressed="false" data-r="2">Belleza</button><button type="button" aria-pressed="false" data-r="3">Hogar</button><button type="button" aria-pressed="false" data-r="4">Alimentos</button><button type="button" aria-pressed="false" data-r="5">Servicios</button></div>
+  <ul class="rq rv" id="rq" aria-live="polite"><li>¿Quién está anunciando cambio de temporada y con qué descuento?</li><li>¿Venden mejor la prenda sola o el look completo?</li><li>¿Qué marcas trabajan con creadoras y cuánta respuesta logran?</li></ul>
+  <a class="btn rv" href="#comprar" data-cta="rubro">Quiero mi informe</a>
  </div>
 </section>
 
@@ -285,42 +357,6 @@ html.vis{overflow:hidden}
 </section>
 
 
-<section class="sec">
- <div class="w">
-  <h2 class="rv">Lo que vas a saber<br>de <mark data-t="tu competencia">tu competencia</mark></h2>
-  <div class="pan">
-   <article class="rv" style="background:var(--g)">
-    <h3>Qué está haciendo</h3>
-    <div><ul class="tl">
-     <li style="--n:0"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></i><span>Lanzó 4 anuncios nuevos</span></li>
-     <li style="--n:1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></i><span>Activó envío gratis</span></li>
-     <li style="--n:2"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8l6 4-6 4z"/></svg></i><span>Subió 6 reels esta semana</span></li>
-    </ul><p class="ex">Datos de ejemplo</p></div>
-   </article>
-   <article class="rv" style="background:var(--k);color:#fff">
-    <h3>Qué está diciendo</h3>
-    <div><ul class="ch">
-     <li style="--n:0;--cc:#FFC83D"><small>Marca A</small><span>Envío gratis hoy</span><u aria-hidden="true"><b></b><b></b><b></b></u></li>
-     <li style="--n:1;--cc:#A99CFF"><small>Marca B</small><span>Llegó lo nuevo</span><u aria-hidden="true"><b></b><b></b><b></b></u></li>
-     <li style="--n:2;--cc:#FF7D60"><small>Marca C</small><span>Suscríbete y ahorra</span><u aria-hidden="true"><b></b><b></b><b></b></u></li>
-    </ul><p class="ex">Mensajes de ejemplo</p></div>
-   </article>
-   <article class="rv" style="background:var(--c)">
-    <h3>Si tus números son buenos o malos frente a los suyos</h3>
-    <div><ul class="nm">
-     <li style="--n:0">Publicaciones<span><em data-n="89" data-p="+" data-s="%">+89%</em> <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="#00E07A" stroke="#0B0B0C" stroke-width="2"/><path d="M17 24V10m-6 6 6-6 6 6" fill="none" stroke="#0B0B0C" stroke-width="2.6"/></svg></span></li>
-     <li style="--n:1">Interacción<span><em data-n="27" data-p="−" data-s="%">−27%</em> <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="#fff" stroke="#0B0B0C" stroke-width="2"/><path d="M17 10v14m-6-6 6 6 6-6" fill="none" stroke="#0B0B0C" stroke-width="2.6"/></svg></span></li>
-     <li style="--n:2">Seguidores<span><em data-n="41" data-p="−" data-s="%">−41%</em> <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="#fff" stroke="#0B0B0C" stroke-width="2"/><path d="M17 10v14m-6-6 6 6 6-6" fill="none" stroke="#0B0B0C" stroke-width="2.6"/></svg></span></li>
-    </ul><p class="ex">Tu marca frente al promedio. Datos de ejemplo</p></div>
-   </article>
-   <article class="rv" style="background:var(--y)">
-    <h3>Dónde está tu oportunidad</h3>
-    <ul class="gr"><li style="--n:0"><span>2x1</span></li><li style="--n:1"><span>-30%</span></li><li style="--n:2"><span>Oferta</span></li><li style="--n:3"><span>Sale</span></li><li style="--n:4"><b>Tu espacio</b></li><li style="--n:5"><span>-20%</span></li><li style="--n:6"><span>Promo</span></li><li style="--n:7"><span>3x2</span></li><li style="--n:8"><span>-50%</span></li></ul>
-   </article>
-  </div>
- </div>
-</section>
-
 <section class="sec five">
  <div class="w fg">
   <div class="rv">
@@ -345,6 +381,7 @@ html.vis{overflow:hidden}
   <details open><summary>¿Qué pasa después de enviar el formulario?</summary><p>Te escribimos al correo que dejaste para coordinar el pago y definir qué competencias vamos a analizar.</p></details>
   <details><summary>¿Qué competencias puedo elegir?</summary><p>Hasta cinco marcas. Deben tener canales que podamos revisar: Instagram, LinkedIn, sitio web u otros.</p></details>
   <details><summary>¿Cuánto demora?</summary><p>Crear el informe toma 3 días.</p></details>
+  <details><summary>¿Es igual al ejemplo de esta página?</summary><p>Responde las mismas preguntas, pero con tu marca y las competencias que elijas. El ejemplo usa marcas y datos ficticios.</p></details>
   <details><summary>¿El informe muestra cuánto vende o invierte mi competencia?</summary><p>No. Trabajamos con información pública: lo que publican, anuncian y comunican. Las ventas y la inversión de otra marca no son datos públicos.</p></details>
   <details><summary>Tengo otra pregunta</summary><p>Escríbenos por <a href="https://wa.me/56951179298?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20el%20informe%20de%20competencia" target="_blank" rel="noopener">WhatsApp</a> y te respondemos.</p></details>
  </div>
@@ -355,12 +392,7 @@ html.vis{overflow:hidden}
 </section>
 </main>
 <footer><div class="w rev"><a class="logo" href="/competencia" data-inicio aria-label="cuando quieras, volver a empezar"><span>cuando quieras</span><b></b></a><a href="https://wa.me/56951179298" target="_blank" rel="noopener">WhatsApp</a><a href="https://instagram.com/cuandoquierascl" target="_blank" rel="noopener">Instagram</a><a href="/privacidad">Privacidad</a></div></footer>
-<dialog class="visor" id="visor" aria-label="Informe de ejemplo">
- <div class="vt"><button type="button" id="vx"><i aria-hidden="true" style="font-style:normal">←</i>Volver</button><span>Ejemplo<em> con datos ficticios</em></span></div>
- <div class="vm" id="vm"><p>Cargando ejemplo…</p></div>
- <div class="vb"><p>Así, pero con tu marca<small>$65.000<em> · Listo en 3 días</em></small></p><button type="button" class="btn g" id="vc">Quiero mi informe</button></div>
-</dialog>
-<div class="bar" id="bar"><strong>$65.000</strong><a class="btn" href="#comprar" data-cta="barra">Comprar informe</a></div>
+<div class="bar" id="bar"><p><strong>$65.000</strong><span>Hasta 5 competencias, listo en 3 días</span></p><a class="btn g" href="#comprar" data-cta="barra">Quiero mi informe</a></div>
 
 <script>
 (function(){
@@ -373,23 +405,20 @@ function track(ga,fb,p,custom){p=p||{};
 // Clave pública de Web3Forms: los datos llegan al correo de Osvaldo.
 var CLAVE='0cf197fc-e424-4ac2-9e50-ebeda0924fb4';
 var P={value:65000,currency:'CLP'};
+var RQ=[['¿Quién está anunciando cambio de temporada y con qué descuento?','¿Venden mejor la prenda sola o el look completo?','¿Qué marcas trabajan con creadoras y cuánta respuesta logran?'],
+['¿Quién ofrece despacho gratis y desde qué monto?','¿Qué responde más la gente: consejos o fotos de mascotas?','¿Alguien vende suscripción o recompra automática?'],
+['¿Qué ingredientes o resultados promete cada marca?','¿Funcionan mejor los tutoriales o los antes y después?','¿Quién vende rutinas completas y a qué precio?'],
+['¿Quién compite por precio y quién por diseño?','¿Qué ambientes o estilos generan más interacción?','¿Qué dicen sobre despacho, armado y garantía?'],
+['¿Quién habla de origen o ingredientes y quién solo de precio?','¿Qué formatos responden más: recetas, proceso o producto?','¿Quién anuncia packs o suscripción?'],
+['¿Qué promete cada competidor para diferenciarse?','¿Quién muestra casos o testimonios y cómo los presenta?','¿Qué contenido usan para generar consultas?']];
+document.querySelector('.chs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});var u=$('rq');u.classList.remove('cam');u.textContent='';
+ RQ[b.dataset.r].forEach(function(t){var l=document.createElement('li');l.textContent=t;u.appendChild(l)});void u.offsetWidth;u.classList.add('cam');track('elige_rubro',null,{rubro:b.textContent})});
 track('view_item','ViewContent',Object.assign({content_name:'Informe de competencia'},P));
-// El ejemplo se abre dentro de la landing: la persona no se va y tiene siempre a la vista el botón de compra
-var V=$('visor'),desde=0;
-function abrir(url){var i=document.createElement('iframe');i.src=url;i.title='Informe de ejemplo';$('vm').appendChild(i);
- document.documentElement.classList.add('vis');V.showModal();desde=Date.now();history.pushState({visor:1},'')}
-function cerrar(comprar){if(!V.open)return;V.close();var i=$('vm').querySelector('iframe');if(i)i.remove();document.documentElement.classList.remove('vis');
- if(history.state&&history.state.visor)history.replaceState(null,'');
- track(comprar?'ejemplo_comprar':'ejemplo_cerrar',comprar?'EjemploComprar':null,{segundos:Math.round((Date.now()-desde)/1000)},true);
- if(comprar){$('comprar').scrollIntoView({block:'center'});if(matchMedia('(hover:hover)').matches&&!f.hidden)$('nombre').focus({preventScroll:true})}}
-$('vx').addEventListener('click',function(){cerrar()});$('vc').addEventListener('click',function(){cerrar(true)});
-V.addEventListener('cancel',function(e){e.preventDefault();cerrar()});
-addEventListener('popstate',function(){if(!(history.state&&history.state.visor))cerrar()});
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;
  // El logo reinicia la landing y conserva los UTM, para no perder el aviso de origen
  if('inicio' in a.dataset&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();if('scrollRestoration' in history)history.scrollRestoration='manual';location.assign(location.pathname+location.search);return}
  if(a.href.indexOf('wa.me')>-1)track('whatsapp_click','Contact',{ubicacion:a.id==='ow'?'gracias':'landing'});
- if(a.dataset.demo){track('ver_ejemplo','VerEjemplo',{ubicacion:a.dataset.demo},true);if(V.showModal&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();abrir(a.href)}}
  if(a.dataset.cta)track(a.dataset.cta==='ir_al_sitio'?'ir_al_sitio':'click_comprar',null,{ubicacion:a.dataset.cta});});
 var f=$('f'),started=false,busy=false;
 f.addEventListener('input',function(){if(started)return;started=true;track('form_inicio','InicioFormulario',{form:'informe_competencia'},true)});
@@ -419,9 +448,9 @@ function count(box){if(matchMedia('(prefers-reduced-motion: reduce)').matches)re
   (function go(t){var p=Math.max(0,Math.min(1,(t-t0)/1100));set(Math.round(n*(1-Math.pow(1-p,4))));if(p<1)requestAnimationFrame(go)})(performance.now())})}
 if('IntersectionObserver' in window){
  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');count(x.target);io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
- document.querySelectorAll('.rv:not(article):not(.win),.rev').forEach(function(x){io.observe(x)});
- var ia=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;x.target.classList.add('in');count(x.target);ia.unobserve(x.target)})},{threshold:.3});
- document.querySelectorAll('article.rv,.win').forEach(function(x){ia.observe(x)});
+ document.querySelectorAll('.rv:not(article),.rev').forEach(function(x){io.observe(x)});
+ var ia=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;x.target.classList.add('in');count(x.target);if(x.target.dataset.g)track('ver_grafico',null,{grafico:x.target.dataset.g});ia.unobserve(x.target)})},{threshold:.25});
+ document.querySelectorAll('article.rv').forEach(function(x){ia.observe(x)});
  var seen={hero:true,comprar:false},ib=new IntersectionObserver(function(es){es.forEach(function(x){seen[x.target.id]=x.isIntersecting});$('bar').classList.toggle('on',!seen.hero&&!seen.comprar)});ib.observe($('hero'));ib.observe($('comprar'));
 }else document.querySelectorAll('.rv,.rev').forEach(function(x){x.classList.add('in')});
 })();

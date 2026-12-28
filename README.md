@@ -47,7 +47,7 @@ En `main.js` cambia `open: false` a `open: true` en ese curso, y actualiza su la
 
 
 ## Landing /competencia
-- Página independiente: estilos y código dentro de `competencia.html`. Orden: pregunta, ejemplo (radarejemplo.vercel.app), precio con formulario y detalle.
+- Página independiente: estilos y código dentro de `competencia.html`. Orden: pregunta con resumen de ejemplo, ocho preguntas con gráficos (datos ficticios), preguntas por rubro, precio con formulario y detalle. No enlaza a la demo.
 - Formulario por Web3Forms a osvaldo.hernandez.o@gmail.com, asunto "Nuevo informe de competencia: [marca]". Incluye los UTM.
 - `utm_content=aviso-1`, `2`, `4`, `5`, `6` o `7` cambia el titular y el color del inicio para calzar con cada aviso. Ejemplo: `/competencia?utm_source=meta&utm_medium=paid&utm_campaign=informe_competencia&utm_content=aviso-1`
 - Los eventos van directo a GA4 (G-FHV4Q61F4X): no crear en GTM otra etiqueta GA4 para los mismos eventos en esta página, se duplicarían.
@@ -55,10 +55,8 @@ En `main.js` cambia `open: false` a `open: true` en ese curso, y actualiza su la
 | Acción | GA4 | Meta |
 |---|---|---|
 | Ve la oferta | `view_item` | ViewContent |
-| Abre el informe de ejemplo | `ver_ejemplo` | VerEjemplo |
-| Compra desde el ejemplo | `ejemplo_comprar` (con `segundos`) | EjemploComprar |
-| Cierra el ejemplo | `ejemplo_cerrar` (con `segundos`) | |
+| Ve uno de los ocho gráficos | `ver_grafico` (con `grafico`) | |
+| Elige un rubro | `elige_rubro` (con `rubro`) | |
 | Empieza el formulario | `form_inicio` | InicioFormulario |
 | Envía el formulario | `generate_lead` (65000 CLP) | Lead (65000 CLP) |
 | Clic en WhatsApp | `whatsapp_click` | Contact |
-- El ejemplo se abre dentro de la landing (`#visor`, con la demo en un iframe). Si algún día la demo bloquea iframes, el visor quedará en blanco.
