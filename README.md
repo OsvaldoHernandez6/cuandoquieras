@@ -14,6 +14,7 @@ Sitio estático (HTML + CSS + JS, sin build). Se despliega en Vercel con `cleanU
 | `inscripcion.html` | cuandoquieras.cl/inscripcion?curso=meta-ads |
 | `servicios-marketing.html` | cuandoquieras.cl/servicios-marketing (link "Servicios" en el menú del home) |
 | `competencia.html` | cuandoquieras.cl/competencia (landing del informe de competencia, $65.000; imágenes y fuente en `competencia-img/`) |
+| `ecosistema.html` | cuandoquieras.cl/ecosistema (landing del panel de ecosistema digital, $65.000 al mes; imagen para compartir en `ecosistema-img/`) |
 | `privacidad.html` | cuandoquieras.cl/privacidad (link para formularios de Meta) |
 
 `styles.css` tiene todo el diseño y `main.js` la medición, las animaciones y el formulario.
@@ -21,7 +22,7 @@ Sitio estático (HTML + CSS + JS, sin build). Se despliega en Vercel con `cleanU
 ## Formulario de inscripción
 - Está en el hero de cada landing (curso fijo), al final del home (con selector de curso) y en /inscripcion.
 - Usa Web3Forms y llega a osvaldo.hernandez.o@gmail.com. El asunto dice si es "Inscripción" o "Lista de espera" y el curso.
-- La clave de Web3Forms es pública y va en `main.js`, `pro.js`, `index.html` y `competencia.html`. Plan gratis: 250 envíos al mes entre todos los formularios.
+- La clave de Web3Forms es pública y va en `main.js`, `pro.js`, `index.html`, `competencia.html` y `ecosistema.html`. Plan gratis: 250 envíos al mes entre todos los formularios.
 - `?curso=` preselecciona el curso (meta-ads, estrategia-de-contenidos, google-analytics, google-tag-manager).
 
 ## Abrir inscripciones de un curso nuevo
@@ -60,3 +61,10 @@ En `main.js` cambia `open: false` a `open: true` en ese curso, y actualiza su la
 | Empieza el formulario | `form_inicio` | InicioFormulario |
 | Envía el formulario | `generate_lead` (65000 CLP) | Lead (65000 CLP) |
 | Clic en WhatsApp | `whatsapp_click` | Contact |
+
+## Landing /ecosistema
+- Misma estructura, estilos y eventos que /competencia: inicio, ocho preguntas con gráficos (tienda y datos ficticios), preguntas por rubro, precio con formulario y detalle. Usa la fuente de `competencia-img/`.
+- Asunto del correo: "Nuevo ecosistema digital: [marca]". No promete recomendaciones ni enlaza a la demo.
+
+## WhatsApp en /competencia y /ecosistema
+- Botón flotante y enlace bajo el formulario, con mensaje escrito según la página. Evento `whatsapp_click` (Meta: Contact) con `ubicacion`: `flotante`, `formulario`, `gracias` o `landing`.
